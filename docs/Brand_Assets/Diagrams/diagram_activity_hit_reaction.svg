@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 840" width="1000" height="840">
+<rect width="1000" height="840" fill="#ffffff"/>
+<text x="500.0" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#1c4a86">A Hit Happens - What Runs Now, What Waits</text>
+<text x="500.0" y="66" text-anchor="middle" font-family="Arial" font-size="14" fill="#888888" font-style="italic">The same shape in every engine, whatever the exact code or blocks look like</text>
+<circle cx="500" cy="96" r="12" fill="#16305c"/>
+<path d="M500,108 L500,132" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,134) rotate(90)"/>
+<rect x="220" y="138" width="560" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="160" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">BULLET TOUCHES ENEMY</text>
+<text x="500.0" y="178" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">(collision/trigger/touching detected)</text>
+<path d="M500,194 L500,220" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,222) rotate(90)"/>
+<rect x="170" y="226" width="660" height="126" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="248" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">RUNS IMMEDIATELY - NOTHING WAITS</text>
+<text x="500.0" y="266" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">play hit sound</text>
+<text x="500.0" y="284" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">spawn the explosion effect (fully independent)</text>
+<text x="500.0" y="302" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">flash the enemy (swap to a white sprite/texture)</text>
+<text x="500.0" y="320" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">tell the manager: score +10, enemies_remaining -1, check the wave/win</text>
+<text x="500.0" y="338" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">score, lives, wave and win/lose all resolve RIGHT NOW - exactly like last week</text>
+<path d="M500,352 L500,382" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,384) rotate(90)"/>
+<polygon points="500,386 680.0,441.0 500,496 320.0,441.0" fill="#e8c25a" stroke="#a97e1f" stroke-width="2.5"/>
+<text x="500" y="439.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#3a2d0a">THEN, and only then:</text>
+<text x="500" y="456.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#3a2d0a">pause a fraction of a second</text>
+<text x="500" y="478" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">(await / Coroutine / Alarm / countdown - different tool per engine, same idea)</text>
+<path d="M500,496 L500,524" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,526) rotate(90)"/>
+<rect x="260" y="528" width="480" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="550" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">NOW the enemy is actually removed</text>
+<path d="M500,584 L500,614" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,616) rotate(90)"/>
+<circle cx="500" cy="636" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="636" r="7" fill="#16305c"/>
+<text x="500.0" y="760" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">The delay only ever affects HOW the enemy's removal looks - never WHEN the</text>
+<text x="500.0" y="782" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">score, wave, or win/lose state actually changes.</text>
+<text x="500.0" y="816" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

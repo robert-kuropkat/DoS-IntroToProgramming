@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1000" width="1040" height="1000">
+<rect width="1040" height="1000" fill="#ffffff"/>
+<text x="520.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#222222">Activity (GameMaker) - Shooting &amp; Collision Resolution</text>
+<text x="520.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">obj_player fires; obj_bullet and obj_shield both resolve hits the same guarded way</text>
+<circle cx="520" cy="94" r="12" fill="#3a3a3a"/>
+<path d="M520,106 L520,130" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(520,132) rotate(90)"/>
+<polygon points="520,134 730.0,182.0 520,230 310.0,182.0" fill="#d9d9d9" stroke="#555555" stroke-width="2.5"/>
+<text x="520" y="180.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#222222">Space held, cooldown done,</text>
+<text x="520" y="197.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#222222">game_active, not start_step?</text>
+<path d="M310.0,164.0 C225.0,136.0 225.0,228.0 310.0,200.0" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+<path d="M0,0 L-13,-5 L-10,5 Z" fill="#3a3a3a" transform="translate(310.0,200.0) rotate(-18.232491080703817)"/>
+<text x="210.0" y="187.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555555" font-style="italic">No - keep waiting / reloading</text>
+<path d="M520,230 L520,256" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(520,258) rotate(90)"/>
+<text x="540" y="248" text-anchor="start" font-family="Arial" font-size="12" fill="#555555" font-style="italic">Yes</text>
+<rect x="250" y="260" width="540" height="76" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="520.0" y="282" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">obj_bullet CREATED</text>
+<text x="520.0" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">instance_create_layer(..., obj_bullet), play shoot sound</text>
+<text x="520.0" y="318" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">brief yellow blend + scale-up for ~0.1s (Create Event)</text>
+<path d="M520,336 L520,362" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(520,364) rotate(90)"/>
+<rect x="250" y="366" width="540" height="50" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="520.0" y="388" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Bullet travels upward each step (-Y)</text>
+<path d="M520,416 L520,442" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(520,444) rotate(90)"/>
+<polygon points="520,446 750.0,500.0 520,554 290.0,500.0" fill="#d9d9d9" stroke="#555555" stroke-width="2.5"/>
+<text x="520" y="498.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#222222">Collision Event fires with an Enemy,</text>
+<text x="520" y="515.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#222222">AND !other.being_destroyed?</text>
+<path d="M290.0,482.0 C205.0,454.0 205.0,546.0 290.0,518.0" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+<path d="M0,0 L-13,-5 L-10,5 Z" fill="#3a3a3a" transform="translate(290.0,518.0) rotate(-18.232491080703817)"/>
+<text x="190.0" y="505.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555555" font-style="italic">No contact yet - keep traveling</text>
+<path d="M750,500 L810,500" fill="none" stroke="#3a3a3a" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(818,500) rotate(0)"/>
+<text x="775" y="460" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">No - off top</text>
+<rect x="820" y="472" width="195" height="56" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="917.5" y="494" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Bullet instance_destroy()'d</text>
+<text x="917.5" y="512" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">(missed)</text>
+<path d="M520,554 L520,582" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(520,584) rotate(90)"/>
+<text x="540" y="572" text-anchor="start" font-family="Arial" font-size="12" fill="#555555" font-style="italic">Yes - touches it</text>
+<rect x="190" y="586" width="660" height="108" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="520.0" y="608" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">HIT RESOLUTION (obj_bullet OR obj_shield - same pattern)</text>
+<text x="520.0" y="626" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">other.being_destroyed = true   &lt;- stops a SECOND collider (Bullet or Shield)</text>
+<text x="520.0" y="644" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">   from also registering this same enemy this same instant</text>
+<text x="520.0" y="662" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">Enemy + Explosion/hit-effect shown, hit/damage sound plays</text>
+<text x="520.0" y="680" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">scr_register_kill(point_value)  [Shield: scr_register_kill(0)]</text>
+<path d="M520,694 L520,722" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(520,724) rotate(90)"/>
+<circle cx="520" cy="738" r="14" fill="#ffffff" stroke="#3a3a3a" stroke-width="3"/><circle cx="520" cy="738" r="7" fill="#3a3a3a"/>
+<text x="520.0" y="920" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">being_destroyed is an explicit flag - GameMaker's Collision Event still fires on an invisible instance, so a visible/broken toggle alone isn't enough.</text>
+<text x="520.0" y="940" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">GDD: Core Gameplay. Test Plan: Sections 2 and 8.</text>
+<text x="520.0" y="986" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555555" font-style="italic">VIDEO GAME CREATION</text></svg>

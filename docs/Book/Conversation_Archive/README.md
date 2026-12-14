@@ -27,11 +27,32 @@ thinking blocks, and queue/mode/cost bookkeeping entries.
   ("I want to start building out my class...", 2026-07-09) through the
   present day. Turns 1-391 came from the raw log export described below.
   From turn 392 onward, turns are appended live (see Live-Append Policy
-  below) rather than re-extracted from a fresh export each time. As of this
-  update, live-appended content runs through turn 399, with one
-  `compaction_suspected` marker (near turn 398) flagging a compaction Robert
-  noticed between the archive-policy turn (397) and the Lesson 12 fix work
-  that followed it. One JSON object per line; see Schema below.
+  below) rather than re-extracted from a fresh export each time. Live-appended
+  content now runs through turn 410 (2026-12-14), with two gaps flagged via
+  `compaction_suspected` markers:
+  - Near turn 398: a compaction Robert noticed between the archive-policy
+    turn (397) and the Lesson 12 fix work that followed it.
+  - Near turn 399: an **unknown-sized gap** between turn 399 (2026-10-24) and
+    the start of the session turns 400+ were drawn from. The task list shows
+    roughly 80 more completed tasks in that window (Lessons 13-15 compliance,
+    Godot/GameMaker ports, bonus-enemy redesign, the GameMaker pixel-native
+    rewrite, and more) that happened in one or more *other* sessions this
+    archive has no record of at all - they were never live-appended because
+    they weren't in a context the appending session had visibility into. This
+    is the top priority for the next raw-log resync.
+
+  Separately, turns 400-406 carry a `"reconstructed-from-summary"` tag not
+  used elsewhere in this file: that session itself had already been through
+  a compaction before its own context began, so those turns were written
+  from an *inherited* compacted summary rather than Claude's own direct
+  memory of the exchange - a step down in fidelity from ordinary
+  `live_append` turns, closer to a paraphrase than a transcript. Turn 407
+  (the Scratch connector-block redesign) is a hybrid: a compaction landed
+  mid-response to that single request, so its `assistant_text` covers both
+  the summarized pre-compaction attempt and the directly-remembered
+  post-compaction resumption that actually finished the work. Turns 408
+  onward are ordinary full-fidelity `live_append` turns. One JSON object per
+  line; see Schema below.
 - **`main_session_manifest.jsonl`** — a lightweight index over the same
   turns (turn_id, timestamp, a ~100-character preview, tool-call count,
   character counts, source). Meant to be read in full in one shot to decide

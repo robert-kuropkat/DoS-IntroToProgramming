@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 900" width="820" height="900">
+<rect width="820" height="900" fill="#ffffff"/>
+<text x="410.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#1c4a86">Activity (Godot) - Power-Up Lifecycle</text>
+<text x="410.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">PowerUpSpawner, PowerUp, Player.activate_rapid_fire()</text>
+<circle cx="410" cy="94" r="12" fill="#16305c"/>
+<path d="M410,106 L410,130" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,132) rotate(90)"/>
+<rect x="130" y="134" width="560" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="410.0" y="156" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">PowerUpSpawner waits</text>
+<text x="410.0" y="174" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">randf_range(min_interval, max_interval) seconds</text>
+<path d="M410,190 L410,216" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,218) rotate(90)"/>
+<rect x="150" y="220" width="520" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="410.0" y="242" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">power_up_scene.instantiate()</text>
+<text x="410.0" y="260" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">falls at fall_speed toward the bottom of the screen</text>
+<path d="M410,276 L410,302" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,304) rotate(90)"/>
+<polygon points="410,306 580.0,354.0 410,402 240.0,354.0" fill="#e8c25a" stroke="#a97e1f" stroke-width="2.5"/>
+<text x="410" y="352.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#3a2d0a">reaches the Player</text>
+<text x="410" y="369.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#3a2d0a">before falling off-screen?</text>
+<rect x="570" y="318" width="220" height="72" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="680.0" y="340" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Falls off screen</text>
+<text x="680.0" y="358" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">queue_free()'d,</text>
+<text x="680.0" y="376" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">nothing happens</text>
+<path d="M580,354 L562,354" fill="none" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(570,354) rotate(0)"/>
+<text x="585" y="316" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">No</text>
+<path d="M410,402 L410,428" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,430) rotate(90)"/>
+<text x="430" y="420" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">Yes</text>
+<rect x="150" y="432" width="520" height="70" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="410.0" y="454" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">COLLECTED</text>
+<text x="410.0" y="472" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">PowerUp queue_free()'d on contact</text>
+<text x="410.0" y="490" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">player.activate_rapid_fire(5.0) called</text>
+<path d="M410,502 L410,528" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,530) rotate(90)"/>
+<rect x="150" y="532" width="520" height="72" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="410.0" y="554" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">RAPID FIRE ACTIVE (5 seconds)</text>
+<text x="410.0" y="572" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Player.fire_cooldown_max temporarily 0.05</text>
+<text x="410.0" y="590" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">(from its normal 0.2)</text>
+<path d="M410,604 L410,630" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,632) rotate(90)"/>
+<rect x="150" y="634" width="520" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="410.0" y="656" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Timer expires (await get_tree().create_timer)</text>
+<text x="410.0" y="674" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">fire_cooldown_max restored automatically</text>
+<path d="M410,690 L410,716" stroke="#16305c" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(410,718) rotate(90)"/>
+<circle cx="410" cy="732" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="410" cy="732" r="7" fill="#16305c"/>
+<text x="410.0" y="842" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">GDD: Core Gameplay, World &amp; Characters ("salvaged signal-boost tech"). Test Plan: Section 9.</text>
+<text x="410.0" y="886" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

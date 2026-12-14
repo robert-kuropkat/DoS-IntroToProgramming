@@ -2,7 +2,7 @@ const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   Header, Footer, AlignmentType, LevelFormat, ExternalHyperlink,
-  HeadingLevel, BorderStyle, WidthType, ShadingType, PageNumber, VerticalAlign
+  HeadingLevel, BorderStyle, WidthType, ShadingType, PageNumber, VerticalAlign, ImageRun
 } = require("docx");
 const brand = require("./brand.js");
 
@@ -39,6 +39,15 @@ const stylesBlock = {
       paragraph: { spacing: { before: 140, after: 80 }, outlineLevel: 2 } },
   ]
 };
+
+function diagram(file, widthIn, heightIn, caption) {
+  const data = fs.readFileSync(file);
+  const kids = [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: caption ? 40 : 160 },
+    children: [new ImageRun({ data, transformation: { width: widthIn * 96, height: heightIn * 96 }, type: "png" })] })];
+  if (caption) kids.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [new TextRun({ text: caption, italics: true, size: 16, color: "888888" })] }));
+  return kids;
+}
+const ACTIVITY = ["diagram_activity_capstone_workflow.png", 5.2, 4.69, "Today never adds new code - the same checklist-polish-present loop applies no matter which engine you chose."];
 
 const jobs = [];
 
@@ -109,6 +118,7 @@ function buildHandout(data) {
 
     h2("Your Full Capstone Checklist"),
     p("Work through this checklist first. Anything unchecked is your polish-time priority - fix these before adding anything new.", { italics: true, color: "555555" }),
+    ...diagram(...ACTIVITY),
     h3("Core Mechanics (Lessons 2-11)"),
     checkbox("Move and shoot respond correctly to input, every time."),
     checkbox("Enemies are destroyed on hit, and score increases correctly."),
@@ -185,7 +195,7 @@ const handoutData = [
   {
     engine: "GameMaker", file: "GameMaker",
     engineNotes: [
-      "Common GameMaker rough edges to check: a missing obj_spawner. prefix causing a variable-scope error, an Alarm set but never matched with an Alarm event, or a Sound resource created but never assigned an actual file.",
+      "Common GameMaker rough edges to check: a missing obj_gamemanager. prefix causing a variable-scope error, an Alarm set but never matched with an Alarm event, or a Sound resource created but never assigned an actual file.",
     ],
     resource: "Student Resource List > GameMaker section, or manual.gamemaker.io",
   },
@@ -232,6 +242,7 @@ function buildKey(data) {
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 }, children: [new TextRun({ text: "VIDEO GAME CREATION", size: 16, bold: true, color: brand.GOLD_TEXT, characterSpacing: 20 })] }),
     h2("How This Key Is Different Today"),
     p("There's no new Level 1 solution to give this week - Lesson 15 is a polish-and-present day, not a new-mechanic day. This Key instead consolidates the most common last-mile issues seen across this engine's Lessons 2-14, to help you diagnose a stuck student quickly during polish time."),
+    ...diagram(...ACTIVITY),
     h2("Known Recurring Quirks in This Engine"),
     ...data.quirks.map(s => bullet(s)),
     h2("Fast Diagnostic Questions"),
@@ -289,7 +300,7 @@ const keyData = [
   {
     engine: "Unity", file: "Unity",
     quirks: [
-      "An Inspector field left unassigned after adding a new public variable (common this semester with explosionPrefab, roundAudioSrc, etc.), producing a NullReferenceException at the worst moment.",
+      "An Inspector field left unassigned after adding a new public variable (common this semester with explosionPrefab, waveClip, etc.), producing a NullReferenceException at the worst moment.",
       "A prefab edited in the Hierarchy but never applied back to the actual Prefab asset, so changes don't persist or show up for other instances.",
       "GameManager.instance not yet assigned if Awake() ordering is inconsistent across multiple GameManager-like objects accidentally left in the scene.",
     ],
@@ -305,7 +316,7 @@ const keyData = [
   {
     engine: "GameMaker", file: "GameMaker",
     quirks: [
-      "A missing obj_spawner. prefix somewhere in code that runs from obj_bullet or obj_enemy, causing a variable-scope error or a silently-wrong instance being modified.",
+      "A missing obj_gamemanager. prefix somewhere in code that runs from obj_bullet or obj_enemy, causing a variable-scope error or a silently-wrong instance being modified.",
       "An Alarm set (alarm[0] = N) with no matching Alarm event added, so nothing ever happens when it expires.",
       "A Sound resource created but never assigned an actual imported file, so audio_play_sound() runs with no audible result and no error.",
     ],

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560">
+<rect width="1180" height="560" fill="#ffffff"/>
+<text x="590.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#1c4a86">State (GameMaker) - A Single Shield (obj_shield)</text>
+<text x="590.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">hits_remaining counts down; scr_reset_game() restores every Shield to Intact</text>
+<rect x="40" y="200" width="230" height="90" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="155.0" y="239.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Intact</text>
+<text x="155.0" y="255.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">hits_remaining = starting value</text>
+<text x="155.0" y="269.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">original image_blend</text>
+<rect x="360" y="200" width="230" height="90" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="475.0" y="239.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Damaged</text>
+<text x="475.0" y="255.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">hits_remaining decreasing</text>
+<text x="475.0" y="269.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">damage_colors[...] shown</text>
+<rect x="680" y="200" width="230" height="90" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="795.0" y="239.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Destroyed</text>
+<text x="795.0" y="255.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">hits_remaining &lt;= 0</text>
+<text x="795.0" y="269.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">visible = false</text>
+<text x="795.0" y="283.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">being_destroyed = true</text>
+<path d="M270.0,245.0 Q315.0,245.0 360.0,245.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(360.0,245.0) rotate(0.0)"/>
+<rect x="218.65" y="176.0" width="192.7" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="315.0" y="188.0" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">Collision Event with an Enemy</text>
+<path d="M450.0,200 C450.0,145 500.0,145 500.0,200" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-13,-5 L-10,5 Z" fill="#16305c" transform="translate(500.0,200) rotate(90)"/>
+<text x="475.0" y="137" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">another hit (color advances)</text>
+<path d="M590.0,245.0 Q635.0,245.0 680.0,245.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(680.0,245.0) rotate(0.0)"/>
+<rect x="554.4" y="176.0" width="161.2" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="635.0" y="188.0" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">hits_remaining reaches 0</text>
+<path d="M729.5454545454545,290.0 Q475.0,465.0 220.45454545454544,290.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(220.45454545454544,290.0) rotate(-145.49147701233161)"/>
+<rect x="356.6" y="403.5" width="236.79999999999998" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="475.0" y="415.5" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">with (obj_shield) scr_reset_shield()</text>
+<text x="590.0" y="480" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">visible is toggled, never instance_destroy()'d - so there's still a live instance for scr_reset_game() to find (via with (obj_shield)) and reactivate.</text>
+<text x="590.0" y="500" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">GDD: World &amp; Characters ("Kestrel's point-defense"). Test Plan: Sections 4 and 8.</text>
+<text x="590.0" y="546" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

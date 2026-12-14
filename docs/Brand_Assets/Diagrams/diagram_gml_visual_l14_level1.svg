@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1094" width="1000" height="1094">
+<rect width="1000" height="1094" fill="#ffffff"/>
+<text x="500.0" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#1c4a86">GameMaker Visual - Lesson 14 Level 1 / Level 2</text>
+<text x="500.0" y="66" text-anchor="middle" font-family="Arial" font-size="14" fill="#888888" font-style="italic">Three blocks change, in three different scripts - the exact same formula in each.</text>
+<text x="500" y="100" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">spawn_enemies() in scr_spawn_enemies (revised - Level 1 count, then Level 2 speed)</text>
+<rect x="140" y="134" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="156" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Repeat</text>
+<text x="500.0" y="174" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Count: (Addition: 4 + obj_gamemanager.wave)</text>
+<text x="500.0" y="192" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - replaces the fixed value 5</text>
+<path d="M500,214 L500,236" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,238) rotate(90)"/>
+<rect x="140" y="238" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="260" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Instance - Create Instance</text>
+<text x="500.0" y="278" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Object: obj_enemy   Layer: "Instances"</text>
+<text x="500.0" y="296" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Store result in: new_enemy</text>
+<path d="M500,318 L500,340" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,342) rotate(90)"/>
+<rect x="140" y="342" width="720" height="98" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="364" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Instance Variable</text>
+<text x="500.0" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: new_enemy   Variable: enemy_speed</text>
+<text x="500.0" y="400" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Value: (Addition: 1 + (Multiply: (obj_gamemanager.wave - 1) x 0.5))</text>
+<text x="500.0" y="418" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - Level 2 only, runs on each created instance</text>
+<path d="M500,440 L500,462" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,464) rotate(90)"/>
+<rect x="140" y="464" width="720" height="44" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="486" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">(...existing per-enemy positioning blocks, unchanged...)</text>
+<path d="M500,508 L500,530" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,532) rotate(90)"/>
+<circle cx="500" cy="546" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="546" r="7" fill="#16305c"/>
+<text x="500" y="602" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">start_game() in scr_start_game (Level 1 - enemies_remaining line only)</text>
+<rect x="140" y="636" width="720" height="98" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="658" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Variable</text>
+<text x="500.0" y="676" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager   Variable: enemies_remaining</text>
+<text x="500.0" y="694" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Value: (Addition: 4 + obj_gamemanager.wave)   Relative: unchecked</text>
+<text x="500.0" y="712" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - replaces the fixed value 5, runs after wave is set to 1</text>
+<path d="M500,734 L500,756" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,758) rotate(90)"/>
+<circle cx="500" cy="772" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="772" r="7" fill="#16305c"/>
+<text x="500" y="828" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">wave_cleared()'s Else branch (Level 1 - enemies_remaining line only)</text>
+<rect x="140" y="862" width="720" height="98" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="884" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Variable</text>
+<text x="500.0" y="902" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager   Variable: enemies_remaining</text>
+<text x="500.0" y="920" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Value: (Addition: 4 + obj_gamemanager.wave)   Relative: unchecked</text>
+<text x="500.0" y="938" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - replaces the fixed value 5, runs after wave is incremented</text>
+<path d="M500,960 L500,982" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,984) rotate(90)"/>
+<circle cx="500" cy="998" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="998" r="7" fill="#16305c"/>
+<text x="500.0" y="1014" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">spawn_enemies() only ever creates instances; obj_gamemanager's enemies_remaining is reset</text>
+<text x="500.0" y="1036" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">in the two places it always was. Today's change does not blur that line - Rule 13 still holds.</text>
+<text x="500.0" y="1070" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

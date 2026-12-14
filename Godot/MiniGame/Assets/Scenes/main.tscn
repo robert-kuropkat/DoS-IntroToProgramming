@@ -1,83 +1,167 @@
 [gd_scene format=3 uid="uid://nlyvq1wxs0lb"]
 
-[ext_resource type="Script" uid="uid://b2j3xd6i1jec8" path="res://Assets/Scripts/main.gd" id="1_elf4b"]
-[ext_resource type="PackedScene" uid="uid://f8ngsj7fqm6f" path="res://Assets/Scenes/player.tscn" id="1_qplxx"]
 [ext_resource type="Script" uid="uid://c16ra0t6bp8ud" path="res://Assets/Scripts/game_manager.gd" id="3_elf4b"]
 [ext_resource type="AudioStream" uid="uid://deonh0xpyxw8s" path="res://Assets/Audio/sfx_lifelost.wav" id="4_rvsrt"]
 [ext_resource type="AudioStream" uid="uid://c4da3tomaf6xk" path="res://Assets/Audio/sfx_gameover.wav" id="5_nacht"]
 [ext_resource type="AudioStream" uid="uid://qo6tk4ivke4i" path="res://Assets/Audio/sfx_start.wav" id="6_nacht"]
 [ext_resource type="AudioStream" uid="uid://dtbpl53w7qcp8" path="res://Assets/Audio/sfx_win.wav" id="7_acsc0"]
 [ext_resource type="AudioStream" uid="uid://cn41hikb1fhj6" path="res://Assets/Audio/sfx_wave.wav" id="8_f8o6k"]
+[ext_resource type="Script" uid="uid://d5gvnrf50y75" path="res://Assets/Scripts/enemy_spawner.gd" id="9_4357x"]
+[ext_resource type="Script" uid="uid://cxa8fdjrn352n" path="res://Assets/Scripts/formation_controller.gd" id="10_f1jyc"]
+[ext_resource type="PackedScene" uid="uid://ddpaci5t704qi" path="res://Assets/Scenes/enemy.tscn" id="10_vlji8"]
+[ext_resource type="PackedScene" uid="uid://v5at0cjfotta" path="res://Assets/Scenes/bullet.tscn" id="10_xcy2v"]
+[ext_resource type="Texture2D" uid="uid://bvlch4hcwmam1" path="res://Assets/Sprites/player_circle_blue.png" id="11_dxo86"]
+[ext_resource type="Texture2D" uid="uid://baohi8lcvngiu" path="res://Assets/Sprites/player_circle_green.png" id="12_a8up6"]
+[ext_resource type="Script" uid="uid://2a3msivk0v2m" path="res://Assets/Scripts/player.gd" id="12_ltoj3"]
+[ext_resource type="Texture2D" uid="uid://c4h33pfjuepsh" path="res://Assets/Sprites/player_circle_yellow.png" id="13_e0qyk"]
+[ext_resource type="AudioStream" uid="uid://dfhh8wdk0ubxg" path="res://Assets/Audio/sfx_blip.wav" id="13_tm25p"]
+[ext_resource type="Texture2D" uid="uid://dbplwgwrdg70c" path="res://Assets/Sprites/player_circle_red.png" id="14_747jk"]
+[ext_resource type="AudioStream" uid="uid://dcjcrjbnnxy0w" path="res://Assets/Audio/sfx_shoot.wav" id="14_qscjt"]
+[ext_resource type="Script" uid="uid://d1e6ruu45184n" path="res://Assets/Scripts/hud.gd" id="15_ltoj3"]
+[ext_resource type="Texture2D" uid="uid://ck2ddtbsi6nvu" path="res://Assets/Sprites/player_circle_orange.png" id="15_nqgrc"]
+[ext_resource type="Script" uid="uid://dpeu7rqi3sony" path="res://Assets/Scripts/power_up_spawner.gd" id="16_qscjt"]
+[ext_resource type="Script" uid="uid://c4vlesaa6uc5i" path="res://Assets/Scripts/shield.gd" id="17_tm25p"]
+[ext_resource type="PackedScene" uid="uid://banlb2tp3y1gm" path="res://Assets/Scenes/PowerUp.tscn" id="20_730o7"]
+[ext_resource type="Texture2D" uid="uid://bl3f5f3ldc3p8" path="res://Assets/Sprites/shield_white.png" id="23_dxo86"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ray1q"]
+radius = 55.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxo86"]
+size = Vector2(110, 110)
 
 [node name="Main" type="Node2D" unique_id=1596513565]
-script = ExtResource("1_elf4b")
 
-[node name="Player" parent="." unique_id=1518494520 instance=ExtResource("1_qplxx")]
-position = Vector2(575, 575)
-
-[node name="WinText" type="Label" parent="." unique_id=1710248003]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1520542176]
 visible = false
-offset_left = 150.0
-offset_top = 200.0
-offset_right = 372.0
-offset_bottom = 223.0
-scale = Vector2(3, 3)
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-text = "You Win!!!  Press 'R' to replay"
+scale = Vector2(0.1, 0.1)
+zoom = Vector2(80, 80)
 
-[node name="LoseText" type="Label" parent="." unique_id=564935626]
-visible = false
-offset_left = 150.0
-offset_top = 200.0
-offset_right = 399.0
-offset_bottom = 223.0
-scale = Vector2(3, 3)
-text = "Game Over! : Press 'R' to Restart"
+[node name="GameManager" type="Node" parent="." unique_id=436146260 node_paths=PackedStringArray("spawner", "formation_controller", "banner_label", "sfx_player")]
+script = ExtResource("3_elf4b")
+spawner = NodePath("../EnemySpawner")
+formation_controller = NodePath("../FormationController")
+banner_label = NodePath("../HUD/BannerLabel")
+sfx_player = NodePath("AudioStreamPlayer")
+life_lost_sound = ExtResource("4_rvsrt")
+game_over_sound = ExtResource("5_nacht")
+game_start_sound = ExtResource("6_nacht")
+win_sound = ExtResource("7_acsc0")
+wave_clip = ExtResource("8_f8o6k")
 
-[node name="LivesText" type="Label" parent="." unique_id=37321681]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameManager" unique_id=182741739]
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=253983391]
+script = ExtResource("9_4357x")
+enemy_scene = ExtResource("10_vlji8")
+
+[node name="BonusTimer" type="Timer" parent="EnemySpawner" unique_id=1418160916]
+one_shot = true
+
+[node name="Player" type="Area2D" parent="." unique_id=1704022739 node_paths=PackedStringArray("fire_audio", "walking_beep")]
+scale = Vector2(0.008, 0.008)
+script = ExtResource("12_ltoj3")
+bullet_scene = ExtResource("10_xcy2v")
+fire_audio = NodePath("FireAudio")
+sprite_default = ExtResource("11_dxo86")
+sprite_left = ExtResource("12_a8up6")
+sprite_right = ExtResource("13_e0qyk")
+sprite_up = ExtResource("14_747jk")
+sprite_down = ExtResource("15_nqgrc")
+walking_beep = NodePath("WalkingBeep")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=131264007]
+texture = ExtResource("11_dxo86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=688818536]
+shape = SubResource("CircleShape2D_ray1q")
+
+[node name="WalkingBeep" type="AudioStreamPlayer" parent="Player" unique_id=1449229413]
+stream = ExtResource("13_tm25p")
+
+[node name="FireAudio" type="AudioStreamPlayer" parent="Player" unique_id=1124384738]
+stream = ExtResource("14_qscjt")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1355006393 node_paths=PackedStringArray("score_label", "lives_label", "wave_label")]
+script = ExtResource("15_ltoj3")
+score_label = NodePath("ScoreLabel")
+lives_label = NodePath("LivesLabel")
+wave_label = NodePath("WaveLabel")
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=702722936]
 offset_right = 40.0
-offset_bottom = 50.0
+offset_bottom = 25.0
 scale = Vector2(1.5, 1.5)
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 
-[node name="ScoreText" type="Label" parent="." unique_id=702722936]
-offset_top = 25.0
-offset_right = 40.0
-offset_bottom = 50.0
-scale = Vector2(1.5, 1.5)
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-
-[node name="WaveText" type="Label" parent="." unique_id=231306426]
-offset_top = 50.0
-offset_right = 40.0
-offset_bottom = 73.0
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=231306426]
+offset_left = 500.0
+offset_right = 551.0
+offset_bottom = 25.0
 scale = Vector2(1.5, 1.5)
 theme_override_colors/font_color = Color(1, 1, 0.011764706, 1)
 text = "Wave: "
+horizontal_alignment = 1
 
-[node name="WaveAnnouncementText" type="Label" parent="." unique_id=1421540579]
-visible = false
-offset_left = 150.0
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=37321681]
+offset_left = 1000.0
+offset_right = 1040.0
+offset_bottom = 25.0
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 2
+
+[node name="BannerLabel" type="Label" parent="HUD" unique_id=1625780426]
 offset_top = 200.0
-offset_right = 190.0
-offset_bottom = 223.0
+offset_right = 385.0
+offset_bottom = 250.0
 scale = Vector2(3, 3)
 theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="GameManager" type="Node2D" parent="." unique_id=1513393633]
-script = ExtResource("3_elf4b")
+[node name="PowerUpSpawner" type="Node" parent="." unique_id=291544491]
+script = ExtResource("16_qscjt")
+power_up_scene = ExtResource("20_730o7")
 
-[node name="LifeLostSound" type="AudioStreamPlayer2D" parent="GameManager" unique_id=1592206915]
-stream = ExtResource("4_rvsrt")
+[node name="FormationController" type="Node" parent="." unique_id=630548448]
+script = ExtResource("10_f1jyc")
 
-[node name="GameOverSound" type="AudioStreamPlayer2D" parent="GameManager" unique_id=1994883697]
-stream = ExtResource("5_nacht")
+[node name="Shield_1" type="Area2D" parent="." unique_id=607104436]
+position = Vector2(0, 2)
+scale = Vector2(0.008, 0.008)
+script = ExtResource("17_tm25p")
+damage_colors = Array[Color]([Color(1, 1, 0, 1), Color(1, 0, 0, 1)])
 
-[node name="GameStartSound" type="AudioStreamPlayer2D" parent="GameManager" unique_id=1443025970]
-stream = ExtResource("6_nacht")
+[node name="Sprite2D" type="Sprite2D" parent="Shield_1" unique_id=701322222]
+modulate = Color(0, 1, 0, 1)
+texture = ExtResource("23_dxo86")
 
-[node name="WinSound" type="AudioStreamPlayer2D" parent="GameManager" unique_id=895103898]
-stream = ExtResource("7_acsc0")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield_1" unique_id=2103203012]
+shape = SubResource("RectangleShape2D_dxo86")
 
-[node name="WaveSound" type="AudioStreamPlayer2D" parent="GameManager" unique_id=1993097100]
-stream = ExtResource("8_f8o6k")
+[node name="Shield_2" type="Area2D" parent="." unique_id=273089639]
+position = Vector2(-4, 2)
+scale = Vector2(0.008, 0.008)
+script = ExtResource("17_tm25p")
+damage_colors = Array[Color]([Color(1, 1, 0, 1), Color(1, 0, 0, 1)])
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield_2" unique_id=914613389]
+modulate = Color(0, 1, 0, 1)
+texture = ExtResource("23_dxo86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield_2" unique_id=1833415131]
+shape = SubResource("RectangleShape2D_dxo86")
+
+[node name="Shield_3" type="Area2D" parent="." unique_id=2071196161]
+position = Vector2(4, 2)
+scale = Vector2(0.008, 0.008)
+script = ExtResource("17_tm25p")
+damage_colors = Array[Color]([Color(1, 1, 0, 1), Color(1, 0, 0, 1)])
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield_3" unique_id=1708018774]
+modulate = Color(0, 1, 0, 1)
+texture = ExtResource("23_dxo86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield_3" unique_id=21366487]
+shape = SubResource("RectangleShape2D_dxo86")

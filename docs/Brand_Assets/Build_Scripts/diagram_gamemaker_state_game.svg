@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560">
+<rect width="1180" height="560" fill="#ffffff"/>
+<text x="590.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#1c4a86">State (GameMaker) - Overall Game (obj_game_manager / global.*)</text>
+<text x="590.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">The state every other diagram in this document ultimately feeds into or out of</text>
+<rect x="40" y="230" width="190" height="80" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="135.0" y="264.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Title</text>
+<text x="135.0" y="280.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">global.game_active = false</text>
+<rect x="320" y="230" width="210" height="80" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="425.0" y="264.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Playing</text>
+<text x="425.0" y="280.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">global.game_active = true</text>
+<rect x="620" y="110" width="220" height="80" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="730.0" y="144.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Won</text>
+<text x="730.0" y="160.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">global.has_won = true</text>
+<text x="730.0" y="174.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">fading in</text>
+<rect x="620" y="350" width="220" height="80" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="730.0" y="384.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Lost</text>
+<text x="730.0" y="400.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">global.has_lost = true</text>
+<text x="730.0" y="414.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">fading in</text>
+<rect x="940" y="230" width="200" height="80" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="1040.0" y="264.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Restarting</text>
+<text x="1040.0" y="280.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">scr_reset_game()</text>
+<path d="M230.0,254.8 Q260.0,250.0 320.0,257.27272727272725" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(320.0,257.27272727272725) rotate(6.911227119024662)"/>
+<rect x="221.55" y="189.0181818181818" width="91.89999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="267.5" y="201.0181818181818" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">Space pressed</text>
+<path d="M442.037037037037,230.0 Q482.5,135.0 620.0,143.33333333333334" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(620.0,143.33333333333334) rotate(3.4682292589171513)"/>
+<rect x="323.9092592592592" y="118.83333333333334" width="255.7" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="451.75925925925924" y="130.83333333333334" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">enemies_remaining&lt;=0, wave==total_waves</text>
+<path d="M517.8571428571429,310.0 Q587.5,340.0 620.0,351.4035087719298" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(620.0,351.4035087719298) rotate(19.334808537826387)"/>
+<rect x="593.0142857142857" y="318.35087719298247" width="60.4" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="623.2142857142858" y="330.35087719298247" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">lives&lt;=0</text>
+<path d="M840.0,182.59259259259258 Q865.0,190.0 952.5,230.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(952.5,230.0) rotate(24.567171320601314)"/>
+<rect x="872.275" y="174.14814814814815" width="66.69999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="905.625" y="186.14814814814815" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">R pressed</text>
+<path d="M840.0,364.85714285714283 Q905.0,350.0 972.5,310.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(972.5,310.0) rotate(-30.650667957052864)"/>
+<rect x="897.275" y="349.7142857142857" width="66.69999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="930.625" y="361.7142857142857" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">R pressed</text>
+<path d="M940.0,261.869918699187 Q732.5,245.0 530.0,261.4634146341463" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(530.0,261.4634146341463) rotate(175.35202930861297)"/>
+<rect x="646.85" y="219.33333333333331" width="173.79999999999998" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="733.75" y="231.33333333333331" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">scr_spawn_enemies() Wave 1</text>
+<text x="590.0" y="480" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">Identical shape to the Unity/Godot version - this state machine is the one thing every engine's port keeps byte-for-byte equivalent.</text>
+<text x="590.0" y="500" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">GDD: Core Gameplay. Test Plan: Sections 1, 3, 4, 10.</text>
+<text x="590.0" y="546" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

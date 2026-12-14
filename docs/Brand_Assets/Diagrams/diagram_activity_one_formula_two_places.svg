@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" width="1000" height="900">
+<rect width="1000" height="900" fill="#ffffff"/>
+<text x="500.0" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#1c4a86">One Formula, Two Places - They Must Always Agree</text>
+<text x="500.0" y="66" text-anchor="middle" font-family="Arial" font-size="14" fill="#888888" font-style="italic">The same shape in every engine, whatever the exact code or blocks look like</text>
+<circle cx="500" cy="96" r="12" fill="#16305c"/>
+<path d="M500,108 L500,132" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,134) rotate(90)"/>
+<rect x="220" y="138" width="560" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="160" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">A NEW WAVE BEGINS</text>
+<text x="500.0" y="178" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">(game start, or the previous wave was just cleared)</text>
+<path d="M500,194 L500,220" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,222) rotate(90)"/>
+<rect x="150" y="226" width="350" height="110" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="325.0" y="248" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">SPAWN THE ENEMIES</text>
+<text x="325.0" y="266" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">create (4 + wave) enemies</text>
+<text x="325.0" y="284" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">using the SAME formula</text>
+<text x="325.0" y="302" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">every time this runs</text>
+<rect x="500" y="226" width="350" height="110" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="675.0" y="248" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">RESET THE COUNTER</text>
+<text x="675.0" y="266" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">enemies_remaining =</text>
+<text x="675.0" y="284" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">(4 + wave)</text>
+<text x="675.0" y="302" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">using the SAME formula</text>
+<text x="500" y="356" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">both boxes compute the SAME number, independently, in two different places</text>
+<path d="M325,336 L325,382" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(325,384) rotate(90)"/>
+<path d="M675,336 L675,382" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(675,384) rotate(90)"/>
+<polygon points="500,390 690.0,445.0 500,500 310.0,445.0" fill="#e8c25a" stroke="#a97e1f" stroke-width="2.5"/>
+<text x="500" y="443.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#3a2d0a">Do both formulas</text>
+<text x="500" y="460.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#3a2d0a">actually agree?</text>
+<text x="325" y="352" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic"></text>
+<path d="M500,500 L500,526" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,528) rotate(90)"/>
+<rect x="260" y="530" width="480" height="70" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="552" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Game plays correctly</text>
+<text x="500.0" y="570" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">wave count and win-check always match what's on screen</text>
+<rect x="700" y="640" width="260" height="90" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="830.0" y="662" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">THEY DON'T AGREE</text>
+<text x="830.0" y="680" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">win-check fires early,</text>
+<text x="830.0" y="698" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">or never fires at all</text>
+<text x="830.0" y="716" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">this is the bug this lesson is built to catch</text>
+<path d="M680,445 L780,445 L780,638" stroke="#a97e1f" stroke-width="3" fill="none" stroke-dasharray="6,4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#a97e1f" transform="translate(780,638) rotate(90)"/>
+<path d="M500,600 L500,630" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,632) rotate(90)"/>
+<circle cx="500" cy="660" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="660" r="7" fill="#16305c"/>
+<text x="500.0" y="820" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">Whether it's two places (most engines) or the loop and the reset living in genuinely</text>
+<text x="500.0" y="842" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">different scripts (Godot, GameMaker), the rule is the same: one formula, referenced everywhere.</text>
+<text x="500.0" y="876" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

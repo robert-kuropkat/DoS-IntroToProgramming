@@ -165,13 +165,13 @@ let page = 1;
 }
 
 // ---------- SLIDE 4: SECTION - Welcome Back ----------
-sectionDivider("book", "Welcome Back", "10 min", "Fifteen weeks. A real, finished game.");
+sectionDivider("book", "Welcome Back", "5 min", "Fifteen weeks. A real, finished game.");
 
 // ---------- SLIDE 5: Welcome content ----------
 {
   const s = bgSlide(false);
   s.addText("Capstone Reflection", { x: 0.6, y: 0.45, w: 9.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 34, bold: true, color: NAVY2, margin: 0 });
-  pill(s, "10 min", 11.4, 0.5, 1.3, false);
+  pill(s, "5 min", 11.4, 0.5, 1.3, false);
 
   s.addText("Today is different from every other day this semester:", { x: 0.6, y: 1.5, w: 11.5, h: 0.4, fontFace: BODY_FONT, fontSize: 16, bold: true, color: NAVY2, margin: 0 });
   const points = [
@@ -191,6 +191,7 @@ sectionDivider("book", "Welcome Back", "10 min", "Fifteen weeks. A real, finishe
     x: 1.65, y: 4.95, w: 10.8, h: 1.05, valign: "middle", fontFace: BODY_FONT, fontSize: 14, color: TEXT_DARK, margin: 0,
   });
 
+  s.addNotes("\"Welcome back! Today's different from every other day this semester. There's no new code to learn. Today you finish, and today you show what you built.\" \"Here's today's plan: about 45 minutes of polish time, using the checklist in your Handout to find and fix whatever's roughest. Then presentations - about 2 minutes each, just play a bit of your game and tell us about it. No slides, no stress.\"");
   footer(s, false, page++);
 }
 
@@ -220,17 +221,18 @@ sectionDivider("wrench", "Polish Time", "45 min", "Checklist first. Extras only 
     ry += 1.3;
   });
 
+  s.addNotes("[Circulate continuously during this block - see Lab Time Notes below for what to prioritize] \"Work through your Handout's checklist top to bottom. Anything unchecked is your first priority - a complete, simple game beats a broken ambitious one, every time. Only once your checklist is solid should you spend remaining time on your Lesson 14 stretch feature or any extra polish.\" [Timing checkpoint: give a 15-minutes-remaining warning around 0:40, and a 5-minutes-remaining warning around 0:50]");
   footer(s, false, page++);
 }
 
 // ---------- SLIDE 8: SECTION - Milestone Moment ----------
-sectionDivider("shield", "Milestone Moment", "10 min", "What Level 3 Refined actually means.");
+sectionDivider("shield", "Milestone Moment", "5 min", "What Level 3 Refined actually means.");
 
 // ---------- SLIDE 9: Milestone Moment content ----------
 {
   const s = bgSlide(false);
   s.addText("Level 3 Refined", { x: 0.6, y: 0.45, w: 9.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 34, bold: true, color: NAVY2, margin: 0 });
-  pill(s, "10 min", 11.4, 0.5, 1.3, false);
+  pill(s, "5 min", 11.4, 0.5, 1.3, false);
 
   s.addShape("roundRect", { x: 0.6, y: 1.45, w: 12.1, h: 1.7, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
   s.addText("Level 1 MVP (Lesson 6) meant a complete, playable loop. Level 2 Complete (Lesson 11) meant real depth. Level 3 Refined means feature-complete, tested, and polished enough to comfortably share outside of class.", { x: 0.9, y: 1.65, w: 11.5, h: 1.3, valign: "middle", fontFace: BODY_FONT, fontSize: 14, color: TEXT_DARK, margin: 0 });
@@ -243,6 +245,7 @@ sectionDivider("shield", "Milestone Moment", "10 min", "What Level 3 Refined act
     x: 0.9, y: 4.8, w: 11.5, h: 1.0, valign: "middle", fontFace: BODY_FONT, fontSize: 14, bold: true, color: GOLD_L, margin: 0,
   });
 
+  s.addNotes("\"Take a second and think back to Lesson 1. You picked an engine you'd maybe never touched before. Fifteen weeks later, you have a real game - it moves, it shoots, it keeps score, it can be won and lost, it sounds and looks like something, and it gets harder the longer you survive. That's genuinely a lot.\"");
   footer(s, false, page++);
 }
 
@@ -272,6 +275,7 @@ sectionDivider("controller", "Presentations", "50 min", "Play a round. Tell us a
     s.addText(t, { x: 1.25, y: y - 0.05, w: 11.2, h: 0.6, valign: "middle", fontFace: BODY_FONT, fontSize: 14.5, color: TEXT_DARK, margin: 0 });
   });
 
+  s.addNotes("\"Here's how presentations will work today: [explain your chosen format - whole-class seat-to-seat, or a running order at the front]. Each of you gets about 2 minutes. Play a short round, name your game, and point out the one feature you're proudest of.\" [Set the running order / sign-up now if presenting to the front of the room] \"Let's go! Remember - if something breaks live, that's genuinely fine. Just say what it's supposed to do and keep going.\" [Hold the 2-minute limit firmly - give a 30-second warning if a student is running long, and a clear \"time\" cue at the limit] [Consider a brief specific, genuine comment after each presentation - naming something the student clearly worked hard on goes a long way here]");
   footer(s, false, page++);
 }
 
@@ -338,6 +342,7 @@ sectionDivider("controller", "Presentations", "50 min", "Play a round. Tell us a
     x: 0.9, y: 4.2, w: 11.5, h: 1.2, valign: "middle", fontFace: BODY_FONT, fontSize: 15, italic: true, bold: true, color: GOLD_L, margin: 0,
   });
 
+  s.addNotes("\"That's every one of you, with a real, finished game, in an engine you chose. However far up the Level ladder you got, you built something that works, start to finish, over fifteen weeks. That's the whole point of today - not a perfect game, a FINISHED one.\" \"Semester 2 picks up in a very different place. A few of the big things waiting for you: state machines and simple AI for enemies (patrol, chase, flee - not just 'sit there until touched'), real physics (gravity, forces, bounces), multiple levels with actual progression, menus and save data, and eventually a much bigger capstone build for the CoOp Expo. Everything you already know - variables, conditionals, loops, events, structure - carries forward completely unchanged. You're not starting over, you're building on top of a semester's worth of real skill.\" \"One thing that's genuinely new starting next semester: testing becomes a regular part of the process, not just something you do once at the end. You've actually been tracking this all along without necessarily noticing - every week's GDD has had a 'planned / implemented / tested' checkbox, and if you're honest, that third column has probably lagged behind the other two most weeks. That's completely normal for a first semester learning to code. Starting in Semester 2, we're going to close that gap on purpose: playing your own game with a critical eye, having classmates try it and watching where they get confused or stuck, and actually fixing what you find - on an ongoing basis, most weeks, not saved up for one big session at the end. It doesn't need to be formal or complicated. It's mostly just: try to break your own game before someone else does, and take it seriously when they find something you didn't.\" \"That's it for Semester 1 - genuinely well done. See you in the new year.\"");
   footer(s, false, page++);
 }
 

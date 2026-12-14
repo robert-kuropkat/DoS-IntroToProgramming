@@ -179,8 +179,8 @@ const levelRows = [
 // Lesson 4's own Level 1/2/3 goals - non-engine-specific, matching the Lesson Production
 // Standards doc's "Defining a Lesson's Level 1/2/3 Goals" framework.
 const lesson12Goals = [
-  "Level 1: four sounds play at the correct moment at least once each - a shot, an explosion/hit, a wave-clear cue, and a game-over cue.",
-  "Level 2: all four sounds fire reliably every time with no missing or duplicate playback, and none interfere with each other (e.g. wave-clear and win never play together).",
+  "Level 1: every expected sound plays at the correct moment at least once each - a shot, an explosion/hit, a wave-clear cue, a life-lost cue, and a game-over cue.",
+  "Level 2: every sound fires reliably every time with no missing or duplicate playback, and none interfere with each other (e.g. wave-clear and win never play together).",
   "Level 3 - Audio: if not already built, add the optional victory sound from Lesson 6 - it slots into the exact same code path as the wave-clear sound, just the opposite outcome.",
   "Level 3 - Structure: keep every sound call physically inside the exact branch representing its event - no sound lives in a generic \"every frame\" check.",
 ];
@@ -273,7 +273,7 @@ const children = [
   ...fillBox("Notes on your own art assets", "", 2),
 
   h1("Audio Plan"),
-  p("This is the first lesson where audio actually changes. sfx_shoot.wav and sfx_hit.wav (both provided since early lessons) become required this week, alongside two brand-new cues: sfx_wave.wav (wave clear) and sfx_lose.wav (game over). If you built Lesson 6's optional sfx_win.wav, it now has a permanent, required home too.", { italics: true, color: "555555" }),
+  p("This is the first lesson where audio actually changes. sfx_shoot.wav, sfx_hit.wav, sfx_lifelost.wav, and sfx_gameover.wav (all provided since earlier lessons) become required this week, alongside one brand-new cue: sfx_wave.wav (wave clear). If you built Lesson 6's optional sfx_win.wav, it now has a permanent, required home too.", { italics: true, color: "555555" }),
   ...fillBox("Music Style / Mood", "", 2),
   ...fillBox("Sound Effects Needed", "List the moments in your game that should make a sound.", 3),
 

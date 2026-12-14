@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" width="1000" height="900">
+<rect width="1000" height="900" fill="#ffffff"/>
+<text x="500.0" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#1c4a86">Today's Workflow - Checklist, Polish, Present</text>
+<text x="500.0" y="66" text-anchor="middle" font-family="Arial" font-size="14" fill="#888888" font-style="italic">The same shape for every engine - there is no new code this week, only this process</text>
+<circle cx="380" cy="96" r="12" fill="#16305c"/>
+<path d="M380,108 L380,132" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(380,134) rotate(90)"/>
+<rect x="100" y="138" width="560" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="380.0" y="160" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">WORK THE FULL CAPSTONE CHECKLIST</text>
+<text x="380.0" y="178" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">(Core Mechanics, Sound, Animation, Difficulty)</text>
+<path d="M380,194 L380,220" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(380,222) rotate(90)"/>
+<polygon points="380,226 550.0,281.0 380,336 210.0,281.0" fill="#e8c25a" stroke="#a97e1f" stroke-width="2.5"/>
+<text x="380" y="279.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#3a2d0a">Is everything</text>
+<text x="380" y="296.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#3a2d0a">on the checklist working?</text>
+<text x="380" y="372" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555" font-style="italic" font-weight="bold">yes</text>
+<path d="M380,336 L380,398" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(380,400) rotate(90)"/>
+<text x="660" y="276" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555" font-style="italic" font-weight="bold">no</text>
+<path d="M550,281 L870,281 L870,180 L670,180" stroke="#a97e1f" stroke-width="3" fill="none" stroke-dasharray="6,4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#a97e1f" transform="translate(660,180) rotate(-90)"/>
+<rect x="670" y="152" width="260" height="76" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="800.0" y="174" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">FIX IT FIRST</text>
+<text x="800.0" y="192" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">a complete, simple game beats</text>
+<text x="800.0" y="210" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">a broken ambitious one</text>
+<text x="830" y="138" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555" font-style="italic" font-weight="bold">loops back to the checklist</text>
+<rect x="100" y="402" width="560" height="70" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="380.0" y="424" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">TUNE AND POLISH</text>
+<text x="380.0" y="442" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">difficulty, clarity, sound - then your Level 3 feature</text>
+<path d="M380,472 L380,502" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(380,504) rotate(90)"/>
+<rect x="100" y="506" width="560" height="56" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="380.0" y="528" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">PRESENT TO THE CLASS</text>
+<text x="380.0" y="546" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">play a round, name your game, show your feature</text>
+<path d="M380,562 L380,592" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(380,594) rotate(90)"/>
+<circle cx="380" cy="614" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="380" cy="614" r="7" fill="#16305c"/>
+<text x="500.0" y="820" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">Whichever engine you chose, today never adds new code - it only checks, fixes,</text>
+<text x="500.0" y="842" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">and shows the code you already built across Lessons 2-14.</text>
+<text x="500.0" y="876" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

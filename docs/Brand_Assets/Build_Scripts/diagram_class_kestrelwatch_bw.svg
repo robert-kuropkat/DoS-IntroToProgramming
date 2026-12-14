@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 2267" width="2200" height="2267">
+<rect width="2200" height="2267" fill="#ffffff"/>
+<text x="1100.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#222222">Kestrel Watch - Class Diagram</text>
+<text x="1100.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">Every script in the Complete Codebase, with every field and method - the full picture, not a trimmed teaching version</text>
+<rect x="924.0" y="96" width="352.0" height="645" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1100.0" y="119" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">GameManager</text>
+<line x1="924.0" y1="130" x2="1276.0" y2="130" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="934.0" y="144" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static int    enemiesRemaining = 5</text>
+<text x="934.0" y="163" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static bool   hasWon = false</text>
+<text x="934.0" y="182" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static bool   hasLost = false</text>
+<text x="934.0" y="201" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static bool   gameActive = false</text>
+<text x="934.0" y="220" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static bool   gameStarted = false</text>
+<text x="934.0" y="239" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static int    lives = 3</text>
+<text x="934.0" y="258" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static int    score = 0</text>
+<text x="934.0" y="277" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static int    wave = 1</text>
+<text x="934.0" y="296" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static int    totalWaves = 3</text>
+<text x="934.0" y="315" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static bool   nextWaveRequested = false</text>
+<text x="934.0" y="334" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static float  waveMessageTimeLeft = 0f</text>
+<text x="934.0" y="353" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static int    startFrame = -1</text>
+<text x="934.0" y="372" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static float  winLoseStartTime = -1f</text>
+<text x="934.0" y="391" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static float  titleStartTime = -1f</text>
+<text x="934.0" y="410" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static GameManager instance</text>
+<text x="934.0" y="429" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+EnemySpawner  spawner</text>
+<text x="934.0" y="448" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+FormationController formationController</text>
+<text x="934.0" y="467" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+AudioClip     lifeLostSound</text>
+<text x="934.0" y="486" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+AudioClip     gameOverSound</text>
+<text x="934.0" y="505" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+AudioClip     gameStartSound</text>
+<text x="934.0" y="524" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+AudioClip     winSound</text>
+<text x="934.0" y="543" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+AudioClip     waveClip</text>
+<line x1="924.0" y1="559" x2="1276.0" y2="559" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="934.0" y="573" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Awake()</text>
+<text x="934.0" y="592" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="934.0" y="611" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<text x="934.0" y="630" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static RegisterKill()</text>
+<text x="934.0" y="649" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static RegisterKill(int points)</text>
+<text x="934.0" y="668" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static RegisterEscape()</text>
+<text x="934.0" y="687" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-static WaveCleared()</text>
+<text x="934.0" y="706" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+ResetGame()</text>
+<text x="934.0" y="725" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">OnGUI()</text>
+<rect x="609.0" y="816" width="250" height="113" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="734.0" y="839" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">EnemySpawner</text>
+<line x1="609.0" y1="850" x2="859.0" y2="850" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="619.0" y="864" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-GameObject enemyPrefab</text>
+<line x1="609.0" y1="880" x2="859.0" y2="880" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="619.0" y="894" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+ClearEnemies()</text>
+<text x="619.0" y="913" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+SpawnEnemies()</text>
+<rect x="944.0" y="816" width="250" height="132" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1069.0" y="839" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">HUD</text>
+<line x1="944.0" y1="850" x2="1194.0" y2="850" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="954.0" y="864" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+Text scoreText</text>
+<text x="954.0" y="883" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+Text livesText</text>
+<text x="954.0" y="902" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+Text waveText</text>
+<line x1="944.0" y1="918" x2="1194.0" y2="918" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="954.0" y="932" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<rect x="1279.0" y="816" width="312.0" height="208" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1435.0" y="839" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">Player</text>
+<line x1="1279.0" y1="850" x2="1591.0" y2="850" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1289.0" y="864" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-GameObject  bulletPrefab</text>
+<text x="1289.0" y="883" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float       fireCooldownMax = 0.2f</text>
+<text x="1289.0" y="902" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float       fireCooldown = 0f</text>
+<text x="1289.0" y="921" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float       bulletYOffset = 0.7f</text>
+<text x="1289.0" y="940" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-AudioSource audioSrc</text>
+<line x1="1279.0" y1="956" x2="1591.0" y2="956" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1289.0" y="970" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<text x="1289.0" y="989" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+ActivateRapidFire(float duration)</text>
+<text x="1289.0" y="1008" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-RapidFireRoutine(float duration)</text>
+<rect x="559.0" y="1099" width="304.0" height="208" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="711.0" y="1122" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">Shield</text>
+<line x1="559.0" y1="1133" x2="863.0" y2="1133" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="569.0" y="1147" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+int            hitsRemaining = 3</text>
+<text x="569.0" y="1166" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+SpriteRenderer spriteRenderer</text>
+<text x="569.0" y="1185" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+Color[]        damageColors</text>
+<text x="569.0" y="1204" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-int            startingHits</text>
+<text x="569.0" y="1223" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Color          startingColor</text>
+<line x1="559.0" y1="1239" x2="863.0" y2="1239" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="569.0" y="1253" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="569.0" y="1272" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">OnTriggerEnter2D(Collider2D other)</text>
+<text x="569.0" y="1291" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+ResetShield()</text>
+<rect x="948.0" y="1099" width="304.0" height="265" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1100.0" y="1122" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">Enemy</text>
+<line x1="948.0" y1="1133" x2="1252.0" y2="1133" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="958.0" y="1147" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+float          speed = 1.5f</text>
+<text x="958.0" y="1166" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+int            pointValue = 10</text>
+<text x="958.0" y="1185" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+bool           isBonus = false</text>
+<text x="958.0" y="1204" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+int            bonusDirection = 1</text>
+<text x="958.0" y="1223" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+GameObject     explosionPrefab</text>
+<text x="958.0" y="1242" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+SpriteRenderer spriteRenderer</text>
+<text x="958.0" y="1261" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+Sprite         flashSprite</text>
+<text x="958.0" y="1280" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+Sprite         normalSprite</text>
+<line x1="948.0" y1="1296" x2="1252.0" y2="1296" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="958.0" y="1310" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="958.0" y="1329" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<text x="958.0" y="1348" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+HandleHit() : IEnumerator</text>
+<rect x="1337.0" y="1099" width="304.0" height="170" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1489.0" y="1122" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">Bullet</text>
+<line x1="1337.0" y1="1133" x2="1641.0" y2="1133" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1347.0" y="1147" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+float     speed = 6f</text>
+<text x="1347.0" y="1166" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+AudioClip hitSound</text>
+<text x="1347.0" y="1185" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float     flashTimer</text>
+<line x1="1337.0" y1="1201" x2="1641.0" y2="1201" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1347.0" y="1215" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="1347.0" y="1234" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<text x="1347.0" y="1253" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">OnTriggerEnter2D(Collider2D other)</text>
+<rect x="633.0" y="1439" width="250" height="303" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="758.0" y="1462" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">PlayerMovement</text>
+<line x1="633.0" y1="1473" x2="883.0" y2="1473" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="643.0" y="1487" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Sprite spriteDefault</text>
+<text x="643.0" y="1506" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Sprite spriteLeft</text>
+<text x="643.0" y="1525" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Sprite spriteRight</text>
+<text x="643.0" y="1544" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Sprite spriteUp</text>
+<text x="643.0" y="1563" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Sprite spriteDown</text>
+<text x="643.0" y="1582" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-SpriteRenderer sr</text>
+<text x="643.0" y="1601" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-AudioSource    walkingBeep</text>
+<text x="643.0" y="1620" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float xBoundary = 8f</text>
+<text x="643.0" y="1639" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float yBoundary = 4.5f</text>
+<text x="643.0" y="1658" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float blinkTime = 0f</text>
+<text x="643.0" y="1677" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float speed = 3f</text>
+<line x1="633.0" y1="1693" x2="883.0" y2="1693" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="643.0" y="1707" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="643.0" y="1726" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<rect x="968.0" y="1439" width="250" height="113" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1093.0" y="1462" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">Explosion</text>
+<line x1="968.0" y1="1473" x2="1218.0" y2="1473" stroke="#6f87ad" stroke-width="1.6"/>
+<line x1="968.0" y1="1503" x2="1218.0" y2="1503" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="978.0" y="1517" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="978.0" y="1536" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-Update()</text>
+<rect x="1303.0" y="1439" width="264.0" height="170" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1435.0" y="1462" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">PowerUpSpawner</text>
+<line x1="1303.0" y1="1473" x2="1567.0" y2="1473" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1313.0" y="1487" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-GameObject powerUpPrefab</text>
+<text x="1313.0" y="1506" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float      minInterval = 8f</text>
+<text x="1313.0" y="1525" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float      maxInterval = 15f</text>
+<text x="1313.0" y="1544" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float      timeUntilNext</text>
+<line x1="1303.0" y1="1560" x2="1567.0" y2="1560" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1313.0" y="1574" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="1313.0" y="1593" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<rect x="693.5" y="1817" width="304.0" height="113" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="845.5" y="1840" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">PowerUp</text>
+<line x1="693.5" y1="1851" x2="997.5" y2="1851" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="703.5" y="1865" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+float fallSpeed = 1f</text>
+<line x1="693.5" y1="1881" x2="997.5" y2="1881" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="703.5" y="1895" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<text x="703.5" y="1914" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">OnTriggerEnter2D(Collider2D other)</text>
+<rect x="1082.5" y="1817" width="424.0" height="265" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="1294.5" y="1840" text-anchor="middle" font-family="Arial" font-size="16.5" font-weight="bold" fill="#f4f0e6">FormationController</text>
+<line x1="1082.5" y1="1851" x2="1506.5" y2="1851" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1092.5" y="1865" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+static bool formationModeActive =&gt; wave % 2 == 0</text>
+<text x="1092.5" y="1884" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float moveSpeed = 3f</text>
+<text x="1092.5" y="1903" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float speedRampPerEdge = 1.2f</text>
+<text x="1092.5" y="1922" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float bonusSpeedMultiplier = 1.8f</text>
+<text x="1092.5" y="1941" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float stepDown = 0.5f</text>
+<text x="1092.5" y="1960" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float xBoundary = 8f</text>
+<text x="1092.5" y="1979" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-int   direction = 1</text>
+<text x="1092.5" y="1998" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">-float startingMoveSpeed</text>
+<line x1="1082.5" y1="2014" x2="1506.5" y2="2014" stroke="#6f87ad" stroke-width="1.6"/>
+<text x="1092.5" y="2028" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Start()</text>
+<text x="1092.5" y="2047" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">Update()</text>
+<text x="1092.5" y="2066" font-family="Consolas, monospace" font-size="12" fill="#eeeeee">+ResetFormation()</text>
+<path d="M924.0,636.8169398907104 L779.5484581497798,816.0" stroke="#3a3a3a" stroke-width="2.5" fill="none"/>
+<polygon points="10.0,0 0,-6.0 -10.0,0 0,6.0" fill="#ffffff" stroke="#3a3a3a" stroke-width="2.2" transform="translate(924.0,636.8169398907104) rotate(128.87462805980027)"/>
+<rect x="834.95" y="628.5" width="54.1" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="862.0" y="640.5" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">spawner</text>
+<path d="M785.827067669173,929.0 Q917.0,1072.0 948.0,1099.01912568306" fill="none" stroke="#3a3a3a" stroke-width="2.5" stroke-dasharray="7,5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#3a3a3a" transform="translate(948.0,1099.01912568306) rotate(41.07490848713796)"/>
+<rect x="858.6067669172932" y="1034.004781420765" width="66.69999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="891.9567669172932" y="1046.004781420765" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">«creates»</text>
+<path d="M1096.4867424242425,1364.0 Q1096.5,1363.5 1094.498106060606,1439.0" fill="none" stroke="#3a3a3a" stroke-width="2.5" stroke-dasharray="7,5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#3a3a3a" transform="translate(1094.498106060606,1439.0) rotate(91.51885039743524)"/>
+<rect x="1062.646212121212" y="1373.5" width="66.69999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="1095.996212121212" y="1385.5" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">«creates»</text>
+<path d="M1499.6060606060605,1024.0 Q1517.0,1052.0 1507.030303030303,1099.0" fill="none" stroke="#3a3a3a" stroke-width="2.5" stroke-dasharray="7,5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#3a3a3a" transform="translate(1507.030303030303,1099.0) rotate(101.9761324442034)"/>
+<rect x="1476.8090909090909" y="1047.75" width="66.69999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="1510.1590909090908" y="1059.75" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">«creates»</text>
+<path d="M1303.0,1607.3518665607626 Q1120.25,1722.75 948.4742951907131,1817.0" fill="none" stroke="#3a3a3a" stroke-width="2.5" stroke-dasharray="7,5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#3a3a3a" transform="translate(948.4742951907131,1817.0) rotate(151.24727696044627)"/>
+<rect x="1089.6435737976783" y="1708.4629666401906" width="66.69999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="1122.9935737976782" y="1720.4629666401906" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">«creates»</text>
+<text x="1100.0" y="2165" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">Open diamond = aggregation (holds a reference as a field). Dashed arrow = dependency - «creates» (Instantiate()s that prefab at runtime).</text>
+<text x="1100.0" y="2185" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">GameManager also aggregates FormationController (field: formationController) - not drawn as a line above; the two sit too far apart on this layout for a clean one.</text>
+<text x="1100.0" y="2205" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">Method calls, event handling, and other runtime behavior are deliberately NOT shown here - see the Activity Diagrams and the cross-reference table for how these classes actually talk to each other.</text>
+<text x="1100.0" y="2253" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555555" font-style="italic">VIDEO GAME CREATION</text></svg>

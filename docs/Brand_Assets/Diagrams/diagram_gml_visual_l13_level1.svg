@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1192" width="1000" height="1192">
+<rect width="1000" height="1192" fill="#ffffff"/>
+<text x="500.0" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#1c4a86">GameMaker Visual - Lesson 13 Level 1</text>
+<text x="500.0" y="66" text-anchor="middle" font-family="Arial" font-size="14" fill="#888888" font-style="italic">obj_bullet and obj_enemy's new Alarm 0 event - the block-for-block equivalent of the Level 1 code.</text>
+<text x="500" y="100" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">obj_bullet's Collision event with obj_enemy (revised) - existing blocks unchanged + 3 new ones</text>
+<rect x="140" y="134" width="720" height="62" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="156" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Function Call</text>
+<text x="500.0" y="174" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Play Audio - Sound: sfx_hit</text>
+<path d="M500,196 L500,218" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,220) rotate(90)"/>
+<rect x="140" y="220" width="720" height="98" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="242" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Instance - Create Instance</text>
+<text x="500.0" y="260" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Object: obj_explosion</text>
+<text x="500.0" y="278" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">X: other.x   Y: other.y   Layer: "Instances"</text>
+<text x="500.0" y="296" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - spawns immediately, independent of everything else</text>
+<path d="M500,318 L500,340" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,342) rotate(90)"/>
+<rect x="140" y="342" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="364" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Sprite</text>
+<text x="500.0" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: other   Sprite: spr_enemy_flash</text>
+<text x="500.0" y="400" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - purpose-built block, not Set Instance Variable on image_blend</text>
+<path d="M500,422 L500,444" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,446) rotate(90)"/>
+<rect x="140" y="446" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="468" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Alarm</text>
+<text x="500.0" y="486" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: other   Alarm: 0   Steps: 6</text>
+<text x="500.0" y="504" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">NEW - this replaces the old Destroy Instance(Other) block</text>
+<path d="M500,526 L500,548" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,550) rotate(90)"/>
+<rect x="140" y="550" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="572" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Variable (Relative)</text>
+<text x="500.0" y="590" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager</text>
+<text x="500.0" y="608" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Variable: enemies_remaining   Value: -1</text>
+<path d="M500,630 L500,652" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,654) rotate(90)"/>
+<rect x="140" y="654" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="676" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Set Variable (Relative)</text>
+<text x="500.0" y="694" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager</text>
+<text x="500.0" y="712" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Variable: __dnd_score   Value: 10</text>
+<path d="M500,734 L500,756" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,758) rotate(90)"/>
+<text x="500" y="758" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">...win/wave-check blocks continue exactly as in Lesson 12 (unchanged)...</text>
+<rect x="140" y="788" width="720" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="810" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Instance - Destroy Instance</text>
+<text x="500.0" y="828" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Instance: Self</text>
+<text x="500.0" y="846" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">The bullet still destroys itself immediately - only the ENEMY's removal moved</text>
+<path d="M500,868 L500,890" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,892) rotate(90)"/>
+<circle cx="500" cy="906" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="906" r="7" fill="#16305c"/>
+<text x="500" y="962" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">obj_enemy's NEW Alarm 0 event</text>
+<rect x="140" y="996" width="720" height="62" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="1018" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">Instance - Destroy Instance</text>
+<text x="500.0" y="1036" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Instance: Self</text>
+<path d="M500,1058 L500,1080" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,1082) rotate(90)"/>
+<circle cx="500" cy="1096" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="1096" r="7" fill="#16305c"/>
+<text x="500.0" y="1112" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">Everything above "Set Alarm" runs the instant the collision happens - exactly as before.</text>
+<text x="500.0" y="1134" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">Only Destroy Instance(Other) moved, into obj_enemy's own new Alarm 0 event.</text>
+<text x="500.0" y="1168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

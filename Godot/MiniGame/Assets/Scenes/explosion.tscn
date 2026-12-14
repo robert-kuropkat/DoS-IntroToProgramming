@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://bautelftrxjub"]
 
-[ext_resource type="Texture2D" uid="uid://7ca3ipnmvfr2" path="res://Assets/Sprites/explosion_placeholder.png" id="1_c4esw"]
+[ext_resource type="Texture2D" uid="uid://7ca3ipnmvfr2" path="res://Assets/Sprites/explosion_placeholder.png" id="2_71nsk"]
 [ext_resource type="Script" uid="uid://cceebi7iqwoig" path="res://Assets/Scripts/explosion.gd" id="2_puf38"]
 
-[node name="Explosion" type="Sprite2D" unique_id=831297697]
-texture = ExtResource("1_c4esw")
+[node name="Explosion" type="Node2D" unique_id=484587588]
+scale = Vector2(0.01, 0.01)
 script = ExtResource("2_puf38")
 
-[node name="Timer" type="Timer" parent="." unique_id=374478520]
-wait_time = 0.2
-one_shot = true
-autostart = true
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=677624085]
+texture = ExtResource("2_71nsk")

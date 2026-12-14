@@ -148,7 +148,7 @@ const jobs = [];
 
         h2("[0:15-0:35] Adding Speed to the Mix"),
         p("[Demo cue: switch to GameMaker, open a project with Lesson 13's flash and explosion working]"),
-        p("\"Count alone is a good start, but speed makes it feel dangerous. Watch: in spawn_wave(), right after instance_create_layer() makes each enemy, I set inst.enemy_speed = 1 + (wave - 1) * 0.5. Wave 1 stays exactly the same. Wave 3 is noticeably faster.\" [Build it live, demonstrate wave 1 versus wave 3 side by side if time allows]"),
+        p("\"Count alone is a good start, but speed makes it feel dangerous. Watch: in spawn_enemies(), right after instance_create_layer() makes each enemy, I set inst.enemy_speed = 1 + (wave - 1) * 0.5. Wave 1 stays exactly the same. Wave 3 is noticeably faster.\" [Build it live, demonstrate wave 1 versus wave 3 side by side if time allows]"),
         p("\"That new enemy_speed variable has to actually get used, so flip over to obj_enemy's Step event: it currently just says y += 1. Change that one line to y += enemy_speed, and suddenly the number we set at spawn time is doing real work every frame. Notice what did NOT change: the rest of the Step event, from Lesson 4. It already ran every frame - today we just made one of its numbers depend on the wave.\""),
         p("\"TIC-80 folks: your engine doesn't have a per-instance speed variable yet, since Lesson 7 only offered that as an OPTIONAL idea. Today it becomes required - you're adding it for real, if you haven't already.\""),
         p("[Timing checkpoint: wrap by 0:35]", { italics: true, color: "888888" }),

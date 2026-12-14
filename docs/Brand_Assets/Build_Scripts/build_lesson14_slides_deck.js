@@ -106,7 +106,7 @@ let page = 1;
   s.addText("What We're Using Today", { x: 7.9, y: 1.85, w: 4.6, h: 0.4, fontFace: BODY_FONT, fontSize: 15, bold: true, color: NAVY2, margin: 0 });
   const materials = [
     "Demo laptop with all 8 engines verified",
-    "Godot, for the live lecture demo",
+    "GameMaker, for the live lecture demo",
     "No new assets - reuses existing enemies/spawn logic",
     "001GC: 2 new pre-placed enemy copies (design time)",
     "Your own [YourName]Game project from Lesson 13",
@@ -192,6 +192,7 @@ sectionDivider("book", "Welcome Back", "5 min", "Today, your game starts fightin
     x: 1.65, y: 4.95, w: 10.8, h: 1.05, valign: "middle", fontFace: BODY_FONT, fontSize: 14, color: TEXT_DARK, margin: 0,
   });
 
+  s.addNotes("\"Welcome back! Your game moves, shoots, sounds good, and reacts to hits. Today, it starts to feel like a REAL arcade game - one that gets harder the longer you survive.\" \"Some of you may remember a hint from Lesson 11's Teacher's Key, or a comment in the TIC-80 or Scratch materials, that hard-coding 5 enemies per wave was 'a deliberate simplification.' Today's the day that pays off.\"");
   footer(s, false, page++);
 }
 
@@ -219,6 +220,7 @@ sectionDivider("design", "One Formula, Two Places", "10 min", "The payoff for a 
     x: 0.6, y: 5.4, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 13, italic: true, color: TEXT_MUTE, margin: 0,
   });
 
+  s.addNotes("\"Here's the whole idea in one sentence: instead of always spawning 5 enemies, we spawn (4 + wave) enemies. Wave 1: still 5. Wave 2: 6. Wave 3: 7. One small formula, and your game already escalates.\" \"The catch: that formula has to appear in TWO places that already exist in your code - wherever you spawn enemies, AND wherever enemies_remaining gets reset for a new wave. If those two disagree, your win-check breaks. This is exactly the kind of 'one source of truth' thinking we've been building since Lesson 10's reusable reset function.\" [Timing checkpoint: wrap by 0:15]");
   footer(s, false, page++);
 }
 
@@ -237,15 +239,16 @@ sectionDivider("programming", "Adding Speed to the Mix", "20 min", "Count is a s
 
   s.addShape("roundRect", { x: 0.6, y: 2.2, w: 12.1, h: 1.7, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
   s.addImage({ path: "icons/programming.png", x: 0.85, y: 2.45, w: 0.55, h: 0.55 });
-  s.addText("Godot demo: in spawn_wave(), right after creating each enemy, set enemy.speed = 60.0 + (wave - 1) * 20.0. Wave 1 stays the same; wave 3 is noticeably faster.", {
+  s.addText("GameMaker demo: in spawn_enemies(), right after creating each enemy instance, set inst.enemy_speed = 1 + (wave - 1) * 0.5. Wave 1 stays the same; wave 3 is noticeably faster.", {
     x: 1.6, y: 2.35, w: 10.9, h: 1.4, valign: "middle", fontFace: BODY_FONT, fontSize: 13.5, color: TEXT_DARK, margin: 0,
   });
 
   s.addShape("roundRect", { x: 0.6, y: 4.1, w: 12.1, h: 1.7, rectRadius: 0.12, fill: { color: "0F2C52" }, line: { color: GOLD, width: 1 } });
-  s.addText("The enemy's OWN movement code from Lesson 4 doesn't change at all - it already reads a speed variable. Today we just started setting it differently per wave. That's good structure paying off.", {
+  s.addText("That new enemy_speed variable has to actually get used: obj_enemy's Step event currently just says y += 1, so change that one line to y += enemy_speed. Notice what did NOT change: the rest of the Step event, from Lesson 4 - it already ran every frame, today we just made one number depend on the wave.", {
     x: 0.9, y: 4.3, w: 11.5, h: 1.3, valign: "middle", fontFace: BODY_FONT, fontSize: 14, italic: true, color: CREAM, margin: 0,
   });
 
+  s.addNotes("[Demo cue: switch to GameMaker, open a project with Lesson 13's flash and explosion working] \"Count alone is a good start, but speed makes it feel dangerous. Watch: in spawn_enemies(), right after instance_create_layer() makes each enemy, I set inst.enemy_speed = 1 + (wave - 1) * 0.5. Wave 1 stays exactly the same. Wave 3 is noticeably faster.\" [Build it live, demonstrate wave 1 versus wave 3 side by side if time allows] \"That new enemy_speed variable has to actually get used, so flip over to obj_enemy's Step event: it currently just says y += 1. Change that one line to y += enemy_speed, and suddenly the number we set at spawn time is doing real work every frame. Notice what did NOT change: the rest of the Step event, from Lesson 4. It already ran every frame - today we just made one of its numbers depend on the wave.\" \"TIC-80 folks: your engine doesn't have a per-instance speed variable yet, since Lesson 7 only offered that as an OPTIONAL idea. Today it becomes required - you're adding it for real, if you haven't already.\" [Timing checkpoint: wrap by 0:35]");
   footer(s, false, page++);
 }
 
@@ -276,6 +279,7 @@ sectionDivider("wrench", "Student's Choice", "10 min", "Pick ONE. Good-faith eff
     x: 0.9, y: 5.2, w: 11.5, h: 1.0, valign: "middle", fontFace: BODY_FONT, fontSize: 13.5, italic: true, color: CREAM, margin: 0,
   });
 
+  s.addNotes("\"Level 3 works differently this week. Instead of 2-3 small stretch ideas, you're choosing ONE feature from a list of five real capstone-level ideas: destructible shields, a power-up, a bonus enemy, formation movement, or a title/game-over screen.\" \"These are open-ended on purpose. A good-faith attempt at the general idea - even if it's rough - is a complete Level 3 finish today. Don't feel like you need to polish it. Pick whichever one sounds the most fun to YOU.\" [Timing checkpoint: wrap by 0:45]");
   footer(s, false, page++);
 }
 
@@ -312,6 +316,7 @@ sectionDivider("production", "Today's Exercise & Lab", "5 min", "Raising the Sta
     x: 1.6, y: 4.82, w: 10.9, h: 1.3, valign: "middle", fontFace: BODY_FONT, fontSize: 12.5, color: CREAM, margin: 0,
   });
 
+  s.addNotes("\"For lab today, open your own project from last week - not a new one. No new assets needed, except 001 Game Creator folks, who are adding two more pre-placed enemy copies in the Map editor first.\" [Hand out engine-specific handouts] \"Level 1 and 2 today, then pick your Level 3 feature. Test a full 3-wave round when you're done, and confirm restarting brings everything back to wave 1's original feel.\" \"Questions before we start lab? ... Let's raise the stakes.\"");
   footer(s, false, page++);
 }
 

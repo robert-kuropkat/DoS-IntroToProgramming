@@ -106,7 +106,7 @@ let page = 1;
   s.addText("What We're Using Today", { x: 7.9, y: 1.85, w: 4.6, h: 0.4, fontFace: BODY_FONT, fontSize: 15, bold: true, color: NAVY2, margin: 0 });
   const materials = [
     "Demo laptop with all 8 engines verified",
-    "Godot, for the live lecture demo",
+    "Scratch, for the live lecture demo",
     "One new asset: explosion_placeholder.png",
     "Unreal reuses its existing Cube/Sphere shapes",
     "Your own [YourName]Game project from Lesson 12",
@@ -192,6 +192,8 @@ sectionDivider("book", "Welcome Back", "5 min", "Your game has a voice. Now it g
     x: 1.65, y: 4.95, w: 10.8, h: 1.05, valign: "middle", fontFace: BODY_FONT, fontSize: 14, color: TEXT_DARK, margin: 0,
   });
 
+  s.addNotes("\"Welcome back! Last week your game got its voice. This week, it gets a body - a hit is about to actually LOOK like a hit, not just sound like one.\" \"Since Lesson 4, an enemy you shoot has just... vanished. Functional, but not satisfying. Today we fix that: a brief flash, then a small explosion, before it disappears.\" [Timing checkpoint: wrap by 0:15]");
+
   footer(s, false, page++);
 }
 
@@ -218,6 +220,8 @@ sectionDivider("design", "A Hit That Reacts", "10 min", "Two new visual touches 
   s.addText("If you find yourself moving scoring code around this week, stop and re-check the Handout.", {
     x: 0.6, y: 5.5, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 13, italic: true, color: TEXT_MUTE, margin: 0,
   });
+
+  s.addNotes("\"Two things are happening today, and they're different kinds of things. First: the enemy itself briefly flashes - a reaction ON the thing that got hit. Second: a completely separate explosion effect appears at that spot and plays itself out - independent of the enemy entirely.\" \"Here's the rule for today, and it's important: your score, your lives, your wave counter, your win and lose logic - none of that changes WHEN it happens. Only how the enemy's removal LOOKS is changing. If you find yourself moving scoring code around, stop and re-check the Handout.\" [Timing checkpoint: wrap by 0:15]");
 
   footer(s, false, page++);
 }
@@ -248,6 +252,8 @@ sectionDivider("programming", "Pausing Mid-Script", "25 min", "Three engine fami
     ry += 1.2;
   });
 
+  s.addNotes("[Demo cue: switch to Scratch, open a project with Lesson 12's four sounds working] \"Here's the actual challenge this week: to see a flash, the enemy has to stick around for a fraction of a second AFTER being hit, before it's actually removed. That means something in our code needs to pause - just for a moment - without freezing the whole game.\" \"Scratch actually has the simplest answer of any engine in this class: a plain 'wait' block. Watch - right in the Enemy's touching-Bullet branch, after scoring and the sound, I set the color effect to flash it white, then just drop in 'wait 0.1 seconds', then move the existing win-check and delete-this-clone below that wait.\" [Build it live, demonstrate the flash-then-disappear on a hit] \"Everything below that wait block just... happens a moment later. No special keyword needed - Scratch was built from the ground up to run every sprite's scripts side by side, so pausing one of them was never a hard problem to solve.\" \"Godot and Unity get the same result with a bit more ceremony - GDScript's await keyword and C#'s Coroutines both pause a script mid-line, the same idea as Scratch's wait, just spelled with more setup. But GameMaker and TIC-80 CAN'T do this at all - their code can't pause mid-script, full stop. So they solve it differently: GameMaker sets an Alarm and finishes the job in a second event, a fraction of a second later. TIC-80 does the Lua version of the same trick with a countdown variable. Four engines, two genuinely different families of solution to the same problem - and that's worth understanding, not just copying.\" [Timing checkpoint: wrap by 0:40]");
+
   footer(s, false, page++);
 }
 
@@ -270,6 +276,8 @@ sectionDivider("wrench", "Minds Its Own Business", "10 min", "One object, one jo
   s.addText("This is the exact same discipline your bullets have followed since Lesson 3, and your enemies since Lesson 5. Every object, one job, cleans up after itself. The explosion is just the newest member of that club.", {
     x: 0.9, y: 3.6, w: 11.5, h: 1.2, valign: "middle", fontFace: BODY_FONT, fontSize: 14, italic: true, color: CREAM, margin: 0,
   });
+
+  s.addNotes("\"Now the easier half: the explosion effect. It spawns at the hit location and IMMEDIATELY forgets about everything else - it doesn't know your score, doesn't know your wave, doesn't even know which enemy made it. It just plays itself out and cleans itself up, on its own.\" \"This should feel familiar - it's the exact same discipline your bullets have followed since Lesson 3, and your enemies since Lesson 5. Every object in this game is responsible for exactly one job, and cleans up after itself. Today's explosion is just the newest member of that club.\" [Timing checkpoint: wrap by 0:50]");
 
   footer(s, false, page++);
 }
@@ -306,6 +314,8 @@ sectionDivider("production", "Today's Exercise & Lab", "5 min", "A Hit That Reac
   s.addText("Test a FULL round when you're done - shooting, a wave clear, even a loss - and confirm nothing about your SCORING changed, only the visuals.", {
     x: 1.6, y: 4.82, w: 10.9, h: 1.3, valign: "middle", fontFace: BODY_FONT, fontSize: 12.5, color: CREAM, margin: 0,
   });
+
+  s.addNotes("\"For lab today, open your own project from last week - not a new one. One new asset is provided: a small explosion image. Unreal folks, you're using your existing Cube/Sphere shapes instead; TIC-80 folks, you're drawing your own tiny explosion sprite.\" [Hand out engine-specific handouts] \"Test a FULL round when you're done - shooting, a wave clear, even a loss - and confirm nothing about your SCORING changed, only the visuals. That's today's real Level 2 check.\" \"Questions before we start lab? ... Let's make getting hit feel like something.\"");
 
   footer(s, false, page++);
 }

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1314" width="1000" height="1314">
+<rect width="1000" height="1314" fill="#ffffff"/>
+<text x="500.0" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#1c4a86">GML Visual: Level 1 Waves</text>
+<text x="500.0" y="66" text-anchor="middle" font-family="Arial" font-size="14" fill="#888888" font-style="italic">scr_spawn_enemies, scr_start_game, obj_gamemanager and obj_bullet - the block-for-block equivalent of the Level 1 code</text>
+<text x="500" y="100" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">scr_spawn_enemies (NEW script resource) - top block: DECLARE A NEW FUNCTION, Name = spawn_enemies</text>
+<rect x="180" y="114" width="640" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="136" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">YOUR EXISTING SPAWN LOOP BLOCKS (moved here from start_game)</text>
+<text x="500.0" y="154" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Repeat 5: Create Instance of obj_enemy</text>
+<text x="500.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">at X: 80 + enemy_count * 96   Y: 80</text>
+<path d="M500,194 L500,216" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,218) rotate(90)"/>
+<circle cx="500" cy="232" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="232" r="7" fill="#16305c"/>
+<text x="500" y="288" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">scr_start_game - inside DECLARE A NEW FUNCTION start_game, after the existing Set blocks (the spawn loop is gone)</text>
+<rect x="180" y="302" width="640" height="62" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="324" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">SET VARIABLE   (new)</text>
+<text x="500.0" y="342" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager  |  wave = 1</text>
+<path d="M500,364 L500,386" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,388) rotate(90)"/>
+<rect x="180" y="388" width="640" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="410" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">FUNCTION CALL   (replaces the spawn loop)</text>
+<text x="500.0" y="428" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Function: spawn_enemies</text>
+<text x="500.0" y="446" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">leave Target empty, Temp unchecked</text>
+<path d="M500,468 L500,490" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,492) rotate(90)"/>
+<circle cx="500" cy="506" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="506" r="7" fill="#16305c"/>
+<text x="500" y="562" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">obj_gamemanager's Create event, then its Draw GUI event</text>
+<rect x="180" y="576" width="640" height="62" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="598" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">SET VARIABLE (x2)   (new, in Create)</text>
+<text x="500.0" y="616" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">wave = 1   |   total_waves = 3</text>
+<path d="M500,638 L500,660" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,662) rotate(90)"/>
+<rect x="180" y="662" width="640" height="62" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="684" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">DRAW VALUE   (new, in Draw GUI, near Score and Lives)</text>
+<text x="500.0" y="702" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Caption: Wave:  |  Value: wave  |  X: 20  |  Y: 80</text>
+<path d="M500,724 L500,746" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,748) rotate(90)"/>
+<circle cx="500" cy="762" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="762" r="7" fill="#16305c"/>
+<text x="500" y="818" text-anchor="middle" font-family="Arial" font-size="13" fill="#a97e1f" font-style="italic" font-weight="bold">obj_bullet's Collision event with obj_enemy - the existing win check grows a second question</text>
+<rect x="180" y="832" width="640" height="62" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="854" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">IF VARIABLE   (existing)</text>
+<text x="500.0" y="872" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager   enemies_remaining  &lt;=  0</text>
+<path d="M500,894 L500,916" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,918) rotate(90)"/>
+<rect x="180" y="918" width="640" height="80" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="940" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">IF VARIABLE   (new, nested INSIDE the one above)</text>
+<text x="500.0" y="958" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">Target: obj_gamemanager   wave  &gt;=  obj_gamemanager.total_waves</text>
+<text x="500.0" y="976" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#cfe0f4" font-style="italic">True: your existing win blocks (Set Variable has_won = true, Set Variable game_active = false)</text>
+<path d="M500,998 L500,1020" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,1022) rotate(90)"/>
+<rect x="180" y="1022" width="640" height="98" rx="10" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="500.0" y="1044" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">ELSE   (new, directly after the nested If Variable)</text>
+<text x="500.0" y="1062" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">SET VARIABLE:  Target obj_gamemanager,  wave,  Value 1,  Relative checked (adds 1)</text>
+<text x="500.0" y="1080" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">SET VARIABLE:  Target obj_gamemanager,  enemies_remaining = 5</text>
+<text x="500.0" y="1098" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#cfe0f4">FUNCTION CALL:  Function = spawn_enemies</text>
+<path d="M500,1120 L500,1142" stroke="#16305c" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#16305c" transform="translate(500,1144) rotate(90)"/>
+<circle cx="500" cy="1158" r="14" fill="#ffffff" stroke="#16305c" stroke-width="3"/><circle cx="500" cy="1158" r="7" fill="#16305c"/>
+<text x="500.0" y="1234" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">spawn_enemies is written once and called from three places:</text>
+<text x="500.0" y="1256" text-anchor="middle" font-family="Arial" font-size="15" fill="#555555" font-style="italic">start_game, and the else branch of the win check.</text>
+<text x="500.0" y="1290" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>

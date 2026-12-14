@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://banlb2tp3y1gm"]
+
+[ext_resource type="Script" uid="uid://bf54x0jfashfp" path="res://Assets/Scripts/power_up.gd" id="1_el1bn"]
+[ext_resource type="Texture2D" uid="uid://dc85uqxq0jhjv" path="res://Assets/Sprites/powerup_star.png" id="2_lu5ee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ray1q"]
+custom_solver_bias = 1.0
+size = Vector2(100, 100)
+
+[node name="PowerUp" type="Area2D" unique_id=103249264]
+scale = Vector2(0.008, 0.008)
+script = ExtResource("1_el1bn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1345238526]
+texture = ExtResource("2_lu5ee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1692740155]
+shape = SubResource("RectangleShape2D_ray1q")

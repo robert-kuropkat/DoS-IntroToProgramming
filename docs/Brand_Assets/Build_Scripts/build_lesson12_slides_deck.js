@@ -91,9 +91,9 @@ let page = 1;
 
   s.addText("By the end of today, students will:", { x: 0.6, y: 1.65, w: 6.6, h: 0.4, fontFace: BODY_FONT, fontSize: 16, bold: true, color: NAVY2, margin: 0 });
   const objectives = [
-    "Wire four sound cues into their exact matching code paths",
+    "Wire sound cues into their exact matching code paths",
     "Recognize why event-driven triggers need no replay guard",
-    "Formalize five lessons' worth of optional sound ideas",
+    "Formalize six lessons' worth of optional sound ideas",
     "Play a full round and hear every outcome distinctly",
   ];
   objectives.forEach((t, i) => {
@@ -106,9 +106,9 @@ let page = 1;
   s.addText("What We're Using Today", { x: 7.9, y: 1.85, w: 4.6, h: 0.4, fontFace: BODY_FONT, fontSize: 15, bold: true, color: NAVY2, margin: 0 });
   const materials = [
     "Demo laptop with all 8 engines, audio output working",
-    "Godot, for the live lecture demo",
-    "Two new sound assets: sfx_wave.wav, sfx_lose.wav",
-    "Everything else reuses Lessons 2-6's optional sound ideas",
+    "GameMaker (GML Visual), for the live lecture demo",
+    "One new sound asset: sfx_wave.wav",
+    "Everything else reuses Lessons 2-8's optional sound ideas",
     "Your own [YourName]Game project from Lesson 11 - not a new one",
   ];
   materials.forEach((t, i) => {
@@ -121,6 +121,8 @@ let page = 1;
     x: 0.6, y: 6.55, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 11.5, italic: true, color: TEXT_MUTE, margin: 0,
   });
 
+  s.addNotes("Welcome back! Last week you hit Level 2 Complete - a real, replayable game with multiple waves. Today's a lighter lesson, and honestly, one of the most fun ones all semester: your game is about to start sounding like a game. From here through Lesson 15, we're not adding new mechanics anymore. We're making the mechanics you already have feel good - sound this week, animation next week, difficulty scaling after that, and a final polish pass before the capstone.");
+
   footer(s, false, page++);
 }
 
@@ -132,12 +134,12 @@ let page = 1;
 
   const rows = [
     ["0:00 - 0:05", "Welcome back, Lesson 11 recap, the polish phase begins"],
-    ["0:05 - 0:15", "The Sound Payoff: Four Sounds, Four Existing Moments"],
-    ["0:15 - 0:35", "One Shared Sound for Three Outcomes"],
+    ["0:05 - 0:15", "The Sound Payoff: One New Sound, Several Existing Moments"],
+    ["0:15 - 0:35", "A Dedicated Sound for Every Outcome"],
     ["0:35 - 0:45", "Why None of Today's Sounds Need a Retrigger Guard"],
     ["0:45 - 0:55", "Introduce lab exercise, hand out engine-specific handouts"],
     ["LAB TIME", "— Hearing It Happen —"],
-    ["0:55 - 1:50", "Wire up all four sounds, test a full round by ear"],
+    ["0:55 - 1:50", "Wire up every sound, test a full round by ear"],
     ["1:50 - 2:00", "Exit check: play a round for the class"],
   ];
 
@@ -161,6 +163,8 @@ let page = 1;
     });
     y += rowH + 0.1;
   });
+
+  s.addNotes("Today's plan at a glance: a short recap, the sound payoff concept, a live demo of wiring every sound into existing branches, a quick note on why none of today's sounds need a replay guard, then into lab time to build it out on each student's own engine.");
 
   footer(s, false, page++);
 }
@@ -188,71 +192,77 @@ sectionDivider("book", "Welcome Back", "5 min", "Level 2 Complete is done. The p
 
   s.addShape("roundRect", { x: 0.6, y: 4.75, w: 12.1, h: 1.5, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
   s.addImage({ path: "icons/audio.png", x: 0.85, y: 5.0, w: 0.6, h: 0.6 });
-  s.addText("Open your own project from last week today, not a new one. Two new sound files are provided - sfx_wave.wav and sfx_lose.wav - everything else may already be in your project from earlier optional ideas.", {
+  s.addText("Open your own project from last week today, not a new one. One new sound file is provided - sfx_wave.wav - everything else may already be in your project from earlier optional ideas.", {
     x: 1.65, y: 4.95, w: 10.8, h: 1.05, valign: "middle", fontFace: BODY_FONT, fontSize: 14, color: TEXT_DARK, margin: 0,
   });
+
+  s.addNotes("Quick question - by a show of hands, who's built one of the optional 'add a sound' ideas along the way? Lesson 2's movement beep, Lesson 3's shoot sound, Lesson 4's hit sound, Lesson 6's victory sound, Lesson 8's life-lost and game-over sounds? However many hands went up, here's the deal: today, every one of those sounds becomes required for everyone, plus one brand-new sound - a wave-clear cue.");
 
   footer(s, false, page++);
 }
 
 // ---------- SLIDE 6: SECTION - The Sound Payoff ----------
-sectionDivider("design", "The Sound Payoff", "10 min", "Four sounds, four moments you already built.");
+sectionDivider("design", "The Sound Payoff", "10 min", "One new sound, several moments you already built.");
 
 // ---------- SLIDE 7: Sound Payoff content ----------
 {
   const s = bgSlide(false);
-  s.addText("Four Sounds, Four Existing Moments", { x: 0.6, y: 0.45, w: 10.8, h: 0.7, fontFace: HEAD_FONT, fontSize: 30, bold: true, color: NAVY2, margin: 0 });
+  s.addText("One New Sound, Several Existing Moments", { x: 0.6, y: 0.45, w: 10.8, h: 0.7, fontFace: HEAD_FONT, fontSize: 30, bold: true, color: NAVY2, margin: 0 });
   pill(s, "10 min", 11.4, 0.5, 1.3, false);
 
   s.addShape("roundRect", { x: 0.6, y: 1.5, w: 12.1, h: 1.6, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
   s.addImage({ path: "icons/design.png", x: 0.85, y: 1.75, w: 0.55, h: 0.55 });
-  s.addText("Since Lesson 2, five lessons quietly offered an optional 'add a sound' idea. Today, four sounds become required for everyone - shoot, explosion, wave clear, and game over - matching the capstone's Level 3 feature list exactly.", {
+  s.addText("Since Lesson 2, six lessons quietly offered an optional 'add a sound' idea. Today, every one of those sounds becomes required for everyone - shoot, explosion, life lost, and game over - plus one brand-new sound, matching the capstone's Level 3 feature list exactly.", {
     x: 1.6, y: 1.65, w: 10.9, h: 1.3, valign: "middle", fontFace: BODY_FONT, fontSize: 14.5, color: TEXT_DARK, margin: 0,
   });
 
-  s.addText("No new logic today - just one more line at each of four places you already built.", {
+  s.addText("No new logic today - just one more line at each place you already built.", {
     x: 0.6, y: 3.35, w: 11.9, h: 0.6, fontFace: BODY_FONT, fontSize: 15, bold: true, color: NAVY2, margin: 0,
   });
 
   s.addShape("roundRect", { x: 0.6, y: 4.15, w: 12.1, h: 1.85, rectRadius: 0.12, fill: { color: "0F2C52" }, line: { color: GOLD, width: 1 } });
-  const sounds = ["Shoot - when you fire", "Explosion - when a hit lands", "Wave Clear - a non-final wave ends", "Game Over - lives reach zero"];
+  const sounds = ["Shoot - when you fire", "Explosion - when a hit lands", "Wave Clear - a non-final wave ends (NEW)", "Life Lost / Game Over - a life or the round ends"];
   sounds.forEach((t, i) => {
     s.addImage({ path: "icons/check.png", x: 0.9 + (i % 2) * 5.9, y: 4.4 + Math.floor(i / 2) * 0.7, w: 0.36, h: 0.36 });
     s.addText(t, { x: 1.32 + (i % 2) * 5.9, y: 4.38 + Math.floor(i / 2) * 0.7, w: 5.4, h: 0.4, valign: "middle", fontFace: BODY_FONT, fontSize: 14, color: CREAM, margin: 0 });
   });
 
+  s.addNotes("Here's the key idea: every one of these sounds gets added to a spot in your code that ALREADY exists - the exact moment you fire a shot, the exact moment a bullet hits an enemy, the exact branch where a wave advances, the exact branch where you lose a life or the game ends. No new logic. Just one more line at each place you already built, or are building for the first time if you skipped the optional version.");
+
   footer(s, false, page++);
 }
 
-// ---------- SLIDE 8: SECTION - One Shared Sound ----------
-sectionDivider("programming", "One Shared Sound", "20 min", "Three outcomes, one player, three interchangeable clips.");
+// ---------- SLIDE 8: SECTION - A Dedicated Sound for Every Outcome ----------
+sectionDivider("programming", "A Dedicated Sound for Every Outcome", "20 min", "One outcome, one sound, wired directly into its branch.");
 
-// ---------- SLIDE 9: One Shared Sound content ----------
+// ---------- SLIDE 9: A Dedicated Sound for Every Outcome content ----------
 {
   const s = bgSlide(false);
-  s.addText("Three Outcomes, One Player", { x: 0.6, y: 0.45, w: 10.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 32, bold: true, color: NAVY2, margin: 0 });
+  s.addText("One Outcome, One Dedicated Sound", { x: 0.6, y: 0.45, w: 10.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 32, bold: true, color: NAVY2, margin: 0 });
   pill(s, "20 min", 11.4, 0.5, 1.3, false);
 
-  s.addText("Shoot and hit sounds are easy - one sound each, already wired since Lessons 3-4. The interesting part: win, wave-clear, and lose can never happen at the same time, so they can share ONE sound player.", {
+  s.addText("Shoot and hit sounds are easy - one sound each, already wired since Lessons 3-4. For win, wave-clear, life-lost, and game-over: each gets its own dedicated sound, wired directly into the branch that already decides it.", {
     x: 0.6, y: 1.45, w: 11.9, h: 0.9, fontFace: BODY_FONT, fontSize: 14.5, bold: true, color: NAVY2, margin: 0,
   });
 
   s.addShape("roundRect", { x: 0.6, y: 2.55, w: 12.1, h: 1.7, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
   s.addImage({ path: "icons/programming.png", x: 0.85, y: 2.8, w: 0.55, h: 0.55 });
-  s.addText("Godot demo: one AudioStreamPlayer2D, RoundSound, added to the main scene. In the exact branches Lesson 11 already built - true-win, wave-advance, and Lesson 8's lose case - set RoundSound's stream and call play().", {
+  s.addText("GameMaker demo: on obj_bullet's win-check (from Lesson 11), add a Play Audio block for sfx_win on the True output and sfx_wave on the False output. On obj_enemy's escape branch, confirm sfx_gameover/sfx_lifelost (from Lesson 8) are already wired in.", {
     x: 1.6, y: 2.7, w: 10.9, h: 1.4, valign: "middle", fontFace: BODY_FONT, fontSize: 13.5, color: TEXT_DARK, margin: 0,
   });
 
   s.addShape("roundRect", { x: 0.6, y: 4.45, w: 12.1, h: 1.4, rectRadius: 0.12, fill: { color: "0F2C52" }, line: { color: GOLD, width: 1 } });
-  s.addText("One node, three interchangeable clips - the same reuse idea from every lesson this semester, just applied to a sound resource instead of a function. Unity: the same idea with PlayOneShot() and one shared AudioSource.", {
+  s.addText("Every engine in this course uses the same dedicated-per-event pattern - no shared sound player swapping between clips anywhere. Simple, consistent, easy to audit later.", {
     x: 0.9, y: 4.65, w: 11.5, h: 1.0, valign: "middle", fontFace: BODY_FONT, fontSize: 13.5, italic: true, color: CREAM, margin: 0,
   });
+
+  s.addNotes("Shoot and hit sounds are easy - they already live on obj_player and obj_bullet, one sound each, and if you built them back in Lessons 3 and 4, they need zero changes today. The more interesting part: win, wave-clear, and lose can never all happen at the same time, but notice we're not building one shared sound that swaps between clips - we're keeping the same pattern Lesson 8 already established: one dedicated Play Audio block per outcome, living directly in the branch that decides it. This is the same reuse idea you've seen all semester, just applied to a sound block instead of a function - and every engine in this course uses the exact same approach.");
 
   footer(s, false, page++);
 }
 
 // ---------- SLIDE 10: SECTION - Why No Retrigger Guard ----------
-sectionDivider("wrench", "No Retrigger Guard Needed", "10 min", "Why today's four sounds are safe by construction.");
+sectionDivider("wrench", "No Retrigger Guard Needed", "10 min", "Why today's sounds are safe by construction.");
 
 // ---------- SLIDE 11: Retrigger Guard content ----------
 {
@@ -262,7 +272,7 @@ sectionDivider("wrench", "No Retrigger Guard Needed", "10 min", "Why today's fou
 
   s.addShape("roundRect", { x: 0.6, y: 1.5, w: 12.1, h: 1.7, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
   s.addImage({ path: "icons/wrench.png", x: 0.85, y: 1.75, w: 0.55, h: 0.55 });
-  s.addText("Lesson 2's beep-beep needed an explicit stop call because it was continuous. Today's four sounds are one-shot - they finish on their own. But there's a second reason they're safe: every one lives inside a branch that only runs once per actual event.", {
+  s.addText("Lesson 2's beep-beep needed an explicit stop call because it was continuous. Today's sounds are one-shot - they finish on their own. But there's a second reason they're safe: every one lives inside a branch that only runs once per actual event.", {
     x: 1.6, y: 1.65, w: 10.9, h: 1.4, valign: "middle", fontFace: BODY_FONT, fontSize: 13.5, color: TEXT_DARK, margin: 0,
   });
 
@@ -276,11 +286,13 @@ sectionDivider("wrench", "No Retrigger Guard Needed", "10 min", "Why today's fou
     x: 0.6, y: 5.3, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 14, bold: true, color: NAVY2, margin: 0,
   });
 
+  s.addNotes("Here's something worth noticing: none of today's sounds need any kind of 'don't replay this every frame' guard. A one-shot sound fires once and finishes on its own - it doesn't need turning off. But there's a second reason today's sounds are safe: every single one of them lives inside a branch that ONLY runs once per actual event. TIC-80 students specifically: if you built Lesson 6's optional win sound, you may have needed a guard flag back then, because the check ran every frame. As of Lesson 10 and 11's restructuring, that's no longer true - it's safe to remove that old guard flag today.");
+
   footer(s, false, page++);
 }
 
 // ---------- SLIDE 12: SECTION - Today's Exercise & Lab ----------
-sectionDivider("production", "Today's Exercise & Lab", "10 min", "Hearing It Happen - wiring up four sounds.");
+sectionDivider("production", "Today's Exercise & Lab", "10 min", "Hearing It Happen - wiring up every sound.");
 
 // ---------- SLIDE 13: Exercise / Levels ----------
 {
@@ -288,13 +300,13 @@ sectionDivider("production", "Today's Exercise & Lab", "10 min", "Hearing It Hap
   s.addText("Hearing It Happen", { x: 0.6, y: 0.45, w: 9.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 34, bold: true, color: NAVY2, margin: 0 });
   pill(s, "10 min", 11.4, 0.5, 1.3, false);
 
-  s.addText("Wire four sounds into the exact branches that already represent their events - built on top of your existing project.", {
+  s.addText("Wire every sound into the exact branches that already represent their events - built on top of your existing project.", {
     x: 0.6, y: 1.4, w: 11.9, h: 0.65, fontFace: BODY_FONT, fontSize: 14.5, color: TEXT_DARK, margin: 0,
   });
 
   const levels = [
-    ["Level 1 - Minimal", "All four sounds play at the correct moment, at least once each.", "MVP - a complete finish for today."],
-    ["Level 2 - Complete", "All four fire reliably every time, none interfere with each other.", "Everything works end to end."],
+    ["Level 1 - Minimal", "Every expected sound plays at the correct moment, at least once each.", "MVP - a complete finish for today."],
+    ["Level 2 - Complete", "Every sound fires reliably every time, none interfere with each other.", "Everything works end to end."],
     ["Level 3 - Refined", "Add the optional win sound, pitch/volume variety, or tidy the code.", "Ready to share."],
   ];
   let lx = 0.6;
@@ -308,9 +320,11 @@ sectionDivider("production", "Today's Exercise & Lab", "10 min", "Hearing It Hap
 
   s.addShape("roundRect", { x: 0.6, y: 4.7, w: 12.1, h: 1.55, rectRadius: 0.12, fill: { color: "0F2C52" }, line: { color: GOLD, width: 1 } });
   s.addImage({ path: "icons/audio.png", x: 0.85, y: 4.92, w: 0.55, h: 0.55 });
-  s.addText("Play a full round OUT LOUD today - a shot, a hit, an early wave clear, and separately a loss - and confirm all four sound genuinely different from each other.", {
+  s.addText("Play a full round OUT LOUD today - a shot, a hit, an early wave clear, and separately a lost life and a loss - and confirm every sound genuinely different from the others.", {
     x: 1.6, y: 4.82, w: 10.9, h: 1.3, valign: "middle", fontFace: BODY_FONT, fontSize: 12.5, color: CREAM, margin: 0,
   });
+
+  s.addNotes("For lab today, open your own project from last week - not a new one. One new sound file is provided (sfx_wave.wav); everything else you may already have from earlier optional ideas, or will be building for the first time if you skipped them. Goal for today: play a full round out loud and confirm every sound genuinely different from the others. Questions before we start lab? Let's make some noise.");
 
   footer(s, false, page++);
 }
@@ -322,7 +336,7 @@ sectionDivider("production", "Today's Exercise & Lab", "10 min", "Hearing It Hap
   s.addImage({ path: "icons/wrench.png", x: 11.5, y: 0.4, w: 1.0, h: 1.0 });
 
   const notes = [
-    "Remind students who skipped the optional Lessons 2/3/4/6 ideas that today's Handout gives them full instructions, not just \"add two sounds.\"",
+    "Remind students who skipped the optional Lessons 2/3/4/6/8 ideas that today's Handout gives them full instructions, not just \"add one sound.\"",
     "Watch for a sound call placed outside the correct if/else branch - causes two round-ending sounds to play together on the same frame.",
     "Listen as you circulate this week, not just watch the screen - a wrong or missing sound is often faster to catch by ear than by reading code.",
     "This is a lighter week - if a cluster finishes early, point them at Level 3 ideas rather than moving ahead to next week's material.",
@@ -333,14 +347,74 @@ sectionDivider("production", "Today's Exercise & Lab", "10 min", "Hearing It Hap
     s.addText(t, { x: 1.2, y: y - 0.15, w: 11.3, h: 0.9, fontFace: BODY_FONT, fontSize: 13.5, color: TEXT_DARK, valign: "middle", margin: 0 });
   });
 
+  s.addNotes("The most common issue this week isn't a bug so much as a missing step. Watch for a sound call placed outside the correct if/else branch, causing two round-ending sounds to play together. This is a good week to actually listen as you circulate, not just watch the screen. If a student's speakers aren't working, sound logic can still be verified visually for now - don't let a hardware issue block progress. If a cluster finishes early, point them at the Level 3 ideas rather than moving ahead to next week's material.");
+
   footer(s, false, page++);
 }
 
-// ---------- SLIDE 15: Closing ----------
+// ---------- SLIDE 15: Protect Your Project - Why Backups Matter ----------
+{
+  const s = bgSlide(false);
+  s.addText("Protect Your Project", { x: 0.6, y: 0.45, w: 9.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 34, bold: true, color: NAVY2, margin: 0 });
+  s.addImage({ path: "icons/shield.png", x: 11.5, y: 0.4, w: 1.0, h: 1.0 });
+
+  s.addText("A few students have already lost work this way - worth two minutes before we wrap up today.", {
+    x: 0.6, y: 1.3, w: 11.9, h: 0.5, fontFace: BODY_FONT, fontSize: 15, italic: true, color: TEXT_MUTE, margin: 0,
+  });
+
+  s.addShape("roundRect", { x: 0.6, y: 1.95, w: 12.1, h: 2.3, rectRadius: 0.12, fill: { color: "EDF2F8" }, line: { type: "none" } });
+  s.addImage({ path: "icons/wrench.png", x: 0.85, y: 2.2, w: 0.55, h: 0.55 });
+  s.addText("Game engines and IDEs are constantly writing and maintaining files behind the scenes - not just when you hit Save. If your computer sleeps, hibernates, or loses power WHILE one of those files is being written, that file can end up corrupted - and a corrupted project file often means the whole game won't load again.", {
+    x: 1.6, y: 2.1, w: 10.9, h: 2.0, valign: "middle", fontFace: BODY_FONT, fontSize: 14.5, color: TEXT_DARK, margin: 0,
+  });
+
+  s.addText("This isn't rare or exotic - it's the single most common way students have lost work in this course so far.", {
+    x: 0.6, y: 4.45, w: 11.9, h: 0.6, fontFace: BODY_FONT, fontSize: 15, bold: true, color: NAVY2, margin: 0,
+  });
+
+  s.addShape("roundRect", { x: 0.6, y: 5.25, w: 12.1, h: 1.45, rectRadius: 0.12, fill: { color: "0F2C52" }, line: { color: GOLD, width: 1 } });
+  s.addText("The good news: the fix is a habit, not a tool. The next slide covers the four steps that prevent this entirely.", {
+    x: 0.9, y: 5.45, w: 11.5, h: 1.05, valign: "middle", fontFace: BODY_FONT, fontSize: 14.5, italic: true, color: CREAM, margin: 0,
+  });
+
+  s.addNotes("A few students have already lost work to this exact problem, so it's worth two minutes before we wrap up. Game engines and IDEs are constantly writing and maintaining files behind the scenes, not just when you hit Save. If your computer sleeps, hibernates, or loses power while one of those files is being written, that file can end up corrupted - and a corrupted project file often means the whole game won't load again. This isn't rare or exotic; it's genuinely the most common way students have lost work so far. The good news: the fix is a habit, not a tool.");
+
+  footer(s, false, page++);
+}
+
+// ---------- SLIDE 16: Your Backup Habit ----------
+{
+  const s = bgSlide(false);
+  s.addText("Your Backup Habit", { x: 0.6, y: 0.45, w: 9.5, h: 0.7, fontFace: HEAD_FONT, fontSize: 34, bold: true, color: NAVY2, margin: 0 });
+  pill(s, "4 steps", 11.4, 0.5, 1.3, false);
+
+  const steps = [
+    ["1. Battery backup", "Desktop: a UPS, even a small one, just enough to shut down cleanly. Laptop: a laptop with an actual working battery - don't run a laptop with a dead/removed battery on wall power alone."],
+    ["2. Save often", "File > Save, Ctrl-S, or your engine's own save command - don't wait until you're \"done\" for the day."],
+    ["3. Clean exit, every time", "Fully close the engine/IDE before powering off, sleeping, or walking away - never just close the lid or pull the plug while it's still open."],
+    ["4. Back up after shutdown", "Once the application is fully closed, back up your project - every session, not just occasionally."],
+  ];
+  steps.forEach(([title, desc], i) => {
+    const y = 1.35 + i * 1.1;
+    s.addShape("roundRect", { x: 0.6, y, w: 12.1, h: 1.0, rectRadius: 0.1, fill: { color: "FFFFFF" }, line: { color: "DCE3EC", width: 1 } });
+    s.addText(title, { x: 0.85, y: y + 0.08, w: 3.0, h: 0.85, valign: "middle", fontFace: BODY_FONT, fontSize: 14, bold: true, color: NAVY2, margin: 0 });
+    s.addText(desc, { x: 3.95, y: y + 0.08, w: 8.6, h: 0.85, valign: "middle", fontFace: BODY_FONT, fontSize: 12, color: TEXT_DARK, margin: 0 });
+  });
+
+  s.addText("Backup methods: your engine's own export/import, a plain copy of the project folder, or a version control system like git (local and/or GitHub/GitLab). Full engine-by-engine instructions and a git mini-tutorial are in the Backups Sidebar handout.", {
+    x: 0.6, y: 5.95, w: 12.1, h: 0.75, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: TEXT_MUTE, margin: 0,
+  });
+
+  s.addNotes("Four steps prevent nearly all of this: one, a battery backup - a UPS for a desktop, or just a laptop with an actual working battery instead of running on wall power alone. Two, save often - File-Save, Ctrl-S, whatever your engine's command is, don't wait until you're done for the day. Three, always cleanly exit and shut down the application before powering off or walking away - never just close the lid or pull the plug with it still open. Four, once the application is fully shut down, back up your project - every session. Backup methods include your engine's own export/import process if it has one, a plain copy/paste of the project folder, or a version control system like git, locally and/or with a free hosted service like GitHub or GitLab. Full instructions, engine by engine, plus a git mini-tutorial, are in the Backups Sidebar handout - point students to it.");
+
+  footer(s, false, page++);
+}
+
+// ---------- SLIDE 17: Closing ----------
 {
   const s = bgSlide(true, "bg_title_with_slhe.png");
   s.addText("It Sounds Like a Game!", { x: 0, y: 2.45, w: SW, h: 0.8, align: "center", fontFace: HEAD_FONT, fontSize: 40, bold: true, color: GOLD_L, margin: 0 });
-  s.addText("A shot, an explosion, a wave clear, a game over - four moments, four distinct cues.", {
+  s.addText("A shot, an explosion, a wave clear, a life lost, a game over - five moments, five distinct cues.", {
     x: 1.5, y: 3.35, w: SW - 3, h: 0.6, align: "center", fontFace: BODY_FONT, fontSize: 16, color: CREAM, margin: 0,
   });
   s.addText("Next week: basic animation - an explosion effect, a hit flash/reaction.", {

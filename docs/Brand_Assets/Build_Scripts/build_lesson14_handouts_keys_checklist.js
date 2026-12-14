@@ -2,7 +2,7 @@ const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   Header, Footer, AlignmentType, LevelFormat, ExternalHyperlink,
-  HeadingLevel, BorderStyle, WidthType, ShadingType, PageNumber, VerticalAlign
+  HeadingLevel, BorderStyle, WidthType, ShadingType, PageNumber, VerticalAlign, ImageRun
 } = require("docx");
 const brand = require("./brand.js");
 
@@ -22,10 +22,18 @@ function labelBullet(label, text) {
   return new Paragraph({ numbering: { reference: "bullets", level: 0 }, spacing: { after: 60 },
     children: [new TextRun({ text: label + ": ", bold: true }), new TextRun(text)] });
 }
-function code(lines) {
+function code(lines, legend) {
+  // Lines starting with "@@ " are NEW this week and get a yellow highlight (marker stripped).
   const children = [];
+  if (lines.some(l => l.startsWith("@@ "))) {
+    children.push(new TextRun({ text: legend || "Highlighted lines are new this week; everything else is code you already have.", italics: true, size: 18, color: "555555" }));
+    children.push(new TextRun({ text: "", break: 1 }));
+  }
   lines.forEach((line, i) => {
-    children.push(new TextRun({ text: line, font: "Consolas", size: 20 }));
+    const isNew = line.startsWith("@@ ");
+    const opts = { text: isNew ? line.slice(3) : line, font: "Consolas", size: 20 };
+    if (isNew) opts.shading = { type: ShadingType.CLEAR, fill: "FFE98A" };
+    children.push(new TextRun(opts));
     if (i < lines.length - 1) children.push(new TextRun({ text: "", break: 1 }));
   });
   return new Paragraph({
@@ -34,6 +42,17 @@ function code(lines) {
     children
   });
 }
+function diagram(file, widthIn, heightIn, caption) {
+  const data = fs.readFileSync(file);
+  const kids = [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: caption ? 40 : 160 },
+    children: [new ImageRun({ data, transformation: { width: widthIn * 96, height: heightIn * 96 }, type: "png" })] })];
+  if (caption) kids.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [new TextRun({ text: caption, italics: true, size: 16, color: "888888" })] }));
+  return kids;
+}
+const ACTIVITY = ["diagram_activity_one_formula_two_places.png", 5.4, 4.69, "Whether the spawn loop and the reset live in two places or two genuinely different scripts, the rule is the same: one formula, referenced everywhere."];
+const ENGINE_DIAGRAMS = {
+  GameMaker: { file: "diagram_gml_visual_l14_level1.png", w: 4.6, h: 6.5, caption: "spawn_enemies(), start_game(), and wave_cleared()'s Else branch - three blocks change, in three different scripts, the exact same formula in each." },
+};
 function headerCell(text, width) {
   return new TableCell({ borders, width: { size: width, type: WidthType.DXA },
     shading: { fill: brand.NAVY2, type: ShadingType.CLEAR }, margins: { top: 100, bottom: 100, left: 120, right: 120 },
@@ -123,7 +142,7 @@ const jobs = [];
         checkbox("Bring: demo laptop, projector cable/adapter, handout copies."),
 
         h2("Known Gotchas This Week"),
-        bullet("The most likely mistake: forgetting to reset enemies_remaining using the SAME per-wave count formula used in spawn_wave() - if these two places disagree, the win-check can fire early or never."),
+        bullet("The most likely mistake: forgetting to reset enemies_remaining using the SAME per-wave count formula used in the spawn routine - if these two places disagree, the win-check can fire early or never."),
         bullet("A close second: forgetting that restart must return everything to wave 1's values, not leave speed/count stuck wherever they last scaled to."),
         bullet("Difficulty scaling can make a game feel unfair if increments are too aggressive - if a cluster's wave 3 feels impossible rather than exciting, help them dial back the per-wave increment rather than pushing through."),
         bullet("Since Level 3 this week is open-ended student choice, expect a wider range of finishing points than usual - that's fine; the goal is a good-faith attempt at ONE chosen feature, not a complete implementation."),
@@ -149,6 +168,7 @@ function buildHandout(data) {
     ...data.setup.map(s => numbered(s)),
     h2("Level 1 - Minimal (MVP)"),
     p("Each wave spawns one more enemy than the last (5, 6, 7). Speed stays the same for now - that's Level 2.", { italics: true }),
+    ...diagram(...ACTIVITY),
     ...data.level1.map(s => numbered(s)),
   ];
   if (data.level1Code) children.push(code(data.level1Code));
@@ -158,6 +178,7 @@ function buildHandout(data) {
     children.push(...data.altPath.steps.map(s => numbered(s)));
     if (data.altPath.code) children.push(code(data.altPath.code));
     if (data.altPath.note) children.push(p(data.altPath.note, { italics: true, color: "555555" }));
+    if (data.file === "GameMaker") children.push(...diagram(ENGINE_DIAGRAMS.GameMaker.file, ENGINE_DIAGRAMS.GameMaker.w, ENGINE_DIAGRAMS.GameMaker.h, ENGINE_DIAGRAMS.GameMaker.caption));
   }
   children.push(
     h2("Level 2 - Complete (Alpha/Beta)"),
@@ -203,19 +224,24 @@ const handoutData = [
       "No new variables needed for Level 1 - Level 2 will add one (enemy_speed).",
     ],
     level1: [
-      "On the Enemy sprite's \"when I receive [spawn wave]\" script, change the fixed \"repeat 5\" loop into \"repeat (4 + wave)\" (code below) - wave 1 spawns 5, wave 2 spawns 6, wave 3 spawns 7.",
-      "Wherever enemies_left gets reset to 5 for a new wave (both in the spawn script and in the wave-advance branch), change that to \"set enemies_left to (4 + wave)\" too - these two places must always agree.",
+      "On the Enemy sprite's \"when I receive [spawn enemies]\" script, change the fixed \"repeat 5\" loop into \"repeat (4 + wave)\" (code below) - wave 1 spawns 5, wave 2 spawns 6, wave 3 spawns 7.",
+      "Wherever enemies_remaining gets reset to 5 for a new wave (both on GameManager's \"when I receive [start game]\" script and in the \"when I receive [enemy hit]\" wave-advance branch), change that to \"set enemies_remaining to (4 + wave)\" too - these two places must always agree.",
       "Click the stage and play through a full round - wave 2 should visibly spawn one more enemy than wave 1, and wave 3 one more than that.",
     ],
     level1Code: [
-      "Enemy's \"when I receive [spawn wave]\" script (revised):",
-      "when I receive [spawn wave]",
-      "set enemies_left to (4 + wave)",
-      "repeat (4 + wave)",
+      "Enemy's \"when I receive [spawn enemies]\" script (revised):",
+      "when I receive [spawn enemies]",
+      "@@ repeat (4 + wave)",
       "  create clone of myself",
+      "",
+      "GameManager's \"when I receive [start game]\" script (revised, enemies_remaining line only):",
+      "@@ set enemies_remaining to (4 + wave)",
+      "",
+      "GameManager's \"when I receive [enemy hit]\" wave-advance (else) branch (revised, enemies_remaining line only):",
+      "@@ set enemies_remaining to (4 + wave)",
     ],
     level2: [
-      "Add a new variable enemy_speed (for all sprites). In the spawn-wave script, add \"set enemy_speed to (1 + (wave - 1) * 0.5)\".",
+      "Add a new variable enemy_speed (for all sprites). In the Enemy's \"when I receive [spawn enemies]\" script, add \"set enemy_speed to (1 + (wave - 1) * 0.5)\".",
       "In the Enemy clone's forever loop, change \"change y by -1\" to \"change y by (enemy_speed * -1)\".",
       "Press R to restart mid-game and confirm both count and speed return correctly to wave 1's values, not wherever wave 3 left them.",
       "Play a full round and confirm wave 3 is noticeably busier and faster than wave 1, but still fair.",
@@ -223,8 +249,8 @@ const handoutData = [
     level3: stretchMenu("Scratch's \"switch backdrop\" blocks are a natural fit for a simple title/game-over screen."),
     trouble: [
       "Every wave still spawns exactly 5: confirm the loop actually uses \"(4 + wave)\" and not a leftover hardcoded 5.",
-      "\"You Win!\" fires early or never: confirm enemies_left is reset using the SAME formula in every place it's set, not 5 in one spot and (4 + wave) in another.",
-      "Speed doesn't change between waves: confirm enemy_speed is recalculated inside the spawn-wave script (not just once at game start) and that the Enemy's forever loop is actually reading enemy_speed, not a leftover -1.",
+      "\"You Win!\" fires early or never: confirm enemies_remaining is reset using the SAME formula in every place it's set, not 5 in one spot and (4 + wave) in another.",
+      "Speed doesn't change between waves: confirm enemy_speed is recalculated inside the Enemy's \"when I receive [spawn enemies]\" script (not just once at game start) and that the Enemy's forever loop is actually reading enemy_speed, not a leftover -1.",
     ],
     resource: "Student Resource List > Scratch section, or scratch.mit.edu/ideas",
   },
@@ -235,32 +261,37 @@ const handoutData = [
       "No new variables needed for Level 1 - Level 2 will use enemy.tscn's existing speed variable (from Lesson 7).",
     ],
     level1: [
-      "In spawn_wave(), change the fixed \"for i in range(5)\" loop into \"for i in range(4 + wave)\" (code below) - wave 1 spawns 5, wave 2 spawns 6, wave 3 spawns 7.",
-      "Wherever enemies_remaining gets reset to 5 for a new wave, change that to \"enemies_remaining = 4 + wave\" too - these two places must always agree.",
+      "In Main's spawn_enemies(), change the fixed \"for enemy_count in range(5)\" loop into \"for enemy_count in range(4 + $GameManager.wave)\" (code below) - wave 1 spawns 5, wave 2 spawns 6, wave 3 spawns 7. spawn_enemies() lives on Main, not GameManager, so wave needs the $GameManager prefix here, the same as every other cross-node reference in this function.",
+      "Wherever enemies_remaining gets reset to 5 for a new wave - inside GameManager's start_game() and inside on_enemy_destroyed()'s wave-advance else branch - change that to \"enemies_remaining = 4 + wave\" too (no prefix needed there, since those run directly on GameManager's own script) - all three places must always agree. In start_game() specifically, double-check that \"wave = 1\" already runs BEFORE this line (it may currently come after) - otherwise enemies_remaining would compute from whatever wave was left over from the previous game, not a fresh wave 1.",
       "Run the scene and play through a full round - wave 2 should visibly spawn one more enemy than wave 1, and wave 3 one more than that.",
     ],
     level1Code: [
-      "func spawn_wave():",
-      "    for i in range(4 + wave):",
-      "        var enemy = enemy_scene.instantiate()",
-      "        add_child(enemy)",
-      "        enemy.add_to_group(\"enemies\")",
-      "        enemy.destroyed.connect(_on_enemy_destroyed)",
-      "        enemy.escaped.connect(_on_enemy_escaped)",
-      "        # ...existing per-enemy positioning...",
-      "    enemies_remaining = 4 + wave",
+      "# Main scene's script - spawn_enemies() (revised):",
+      "func spawn_enemies():",
+      "@@     for enemy_count in range(4 + $GameManager.wave):",
+      "        var new_enemy := enemy_scene.instantiate()",
+      "        new_enemy.position = Vector2(150 + enemy_count * 200, 50)",
+      "        add_child(new_enemy)",
+      "        new_enemy.destroyed.connect($GameManager.on_enemy_destroyed)",
+      "        new_enemy.escaped.connect($GameManager.on_enemy_escaped)",
+      "",
+      "# GameManager's script - start_game() (revised, enemies_remaining line only):",
+      "@@ enemies_remaining = 4 + wave",
+      "",
+      "# GameManager's script - on_enemy_destroyed()'s wave-advance else branch (revised, enemies_remaining line only):",
+      "@@ enemies_remaining = 4 + wave",
     ],
     level2: [
-      "In spawn_wave(), right after instantiating each enemy, set its speed based on the wave: enemy.speed = 60.0 + (wave - 1) * 20.0.",
+      "In spawn_enemies(), right after instantiating each enemy, set its speed based on the wave: new_enemy.speed = 60.0 + ($GameManager.wave - 1) * 20.0.",
       "Confirm enemy.tscn's own speed variable (from Lesson 7) is still what its _process(delta) movement actually reads - no changes needed there.",
       "Restart mid-game and confirm both count and speed return correctly to wave 1's values.",
       "Play a full round and confirm wave 3 is noticeably busier and faster than wave 1, but still fair.",
     ],
     level3: stretchMenu("Godot's Tween node is a natural fit for a smooth title/game-over screen transition."),
     trouble: [
-      "Every wave still spawns exactly 5: confirm the loop actually uses \"range(4 + wave)\" and not a leftover range(5).",
-      "WinText fires early or never: confirm enemies_remaining is reset using the SAME formula everywhere it's set, not 5 in one spot and 4 + wave in another.",
-      "Speed doesn't change between waves: confirm enemy.speed is being set INSIDE spawn_wave() on each new instance, not left at enemy.tscn's default forever.",
+      "Every wave still spawns exactly 5: confirm the loop actually uses \"range(4 + $GameManager.wave)\" and not a leftover range(5).",
+      "WinText fires early or never: confirm enemies_remaining is reset using the SAME formula everywhere it's set, not 5 in one spot and 4 + wave in another - and confirm wave = 1 runs before enemies_remaining's reset inside start_game().",
+      "Speed doesn't change between waves: confirm enemy.speed is being set INSIDE spawn_enemies() on each new instance, not left at enemy.tscn's default forever.",
     ],
     resource: "Student Resource List > Godot section, or docs.godotengine.org",
   },
@@ -278,16 +309,16 @@ const handoutData = [
     level1Code: [
       "// EnemySpawner.cs:",
       "public void SpawnEnemies() {",
-      "    int count = 4 + GameManager.wave;",
-      "    for (int i = 0; i < count; i++) {",
-      "        GameObject e = Instantiate(enemyPrefab);",
+      "@@     int count = 4 + GameManager.wave;",
+      "@@     for (int enemyIndex = 0; enemyIndex < count; enemyIndex++) {",
+      "        GameObject newEnemy = Instantiate(enemyPrefab);",
       "        // ...existing per-enemy positioning...",
       "    }",
-      "    GameManager.enemiesRemaining = count;",
+      "@@     GameManager.enemiesRemaining = count;",
       "}",
     ],
     level2: [
-      "In SpawnEnemies(), right after instantiating each enemy, set its speed based on the wave: e.GetComponent<Enemy>().speed = 1.5f + (GameManager.wave - 1) * 0.5f.",
+      "In SpawnEnemies(), right after instantiating each enemy, set its speed based on the wave: newEnemy.GetComponent<Enemy>().speed = 1.5f + (GameManager.wave - 1) * 0.5f.",
       "Confirm Enemy.cs's own speed field (from Lesson 7) is still what its Update() movement actually reads - no changes needed there.",
       "Restart mid-game and confirm both count and speed return correctly to wave 1's values.",
       "Play a full round and confirm wave 3 is noticeably busier and faster than wave 1, but still fair.",
@@ -304,7 +335,7 @@ const handoutData = [
       intro: "The same wave-dependent formulas work as Script Graph math nodes instead of C# expressions.",
       steps: [
         "On your spawn-loop graph, replace the fixed loop count of 5 with an Add node combining 4 and the current Wave value.",
-        "On each spawned enemy, add a \"Set Member\" node targeting the enemy's own EnemyMover script and its speed field, fed by an Add node combining 1.5 and (Wave - 1) times 0.5 - Set Member targets a real, type-checked field on the component (pick it from a list), so prefer it over the generic Variables > Set Variable node, which stores under a loose string key instead.",
+        "On each spawned enemy, add a \"Set Member\" node targeting the enemy's own Enemy script (the same component Enemy.cs adds in the Script path) and its speed field, fed by an Add node combining 1.5 and (Wave - 1) times 0.5 - Set Member targets a real, type-checked field on the component (pick it from a list), so prefer it over the generic Variables > Set Variable node, which stores under a loose string key instead.",
       ],
     },
   },
@@ -315,40 +346,44 @@ const handoutData = [
       "Add a new instance variable to obj_enemy's Create event: enemy_speed = 1;.",
     ],
     level1: [
-      "In scr_start_game's spawn_wave() function, change the fixed \"repeat (5)\" loop into \"repeat (4 + obj_spawner.wave)\" (code below) - wave 1 spawns 5, wave 2 spawns 6, wave 3 spawns 7.",
-      "Wherever enemies_remaining gets reset to 5 for a new wave, change that to 4 + wave too - these two places must always agree.",
+      "In spawn_enemies() (its own Script resource, scr_spawn_enemies), change the fixed \"for (var enemy_count = 0; enemy_count < 5; enemy_count++)\" loop's bound into \"enemy_count < 4 + obj_gamemanager.wave\" (code below) - wave 1 spawns 5, wave 2 spawns 6, wave 3 spawns 7. spawn_enemies() is a free-standing global function, not owned by obj_gamemanager, so wave needs the obj_gamemanager. prefix here.",
+      "Wherever enemies_remaining gets reset to 5 for a new wave - inside start_game() and inside wave_cleared()'s else branch (the Lesson 10/11 Stalemate-fix function, called from both obj_bullet's Collision event and obj_enemy's escape branch) - change that to 4 + wave too (that line already runs after wave is set/advanced in both spots, so no reordering needed) - all three places (the spawn loop and both resets) must always agree.",
       "Press F5 (Run) and play through a full round - wave 2 should visibly spawn one more enemy than wave 1, and wave 3 one more than that.",
     ],
     level1Code: [
-      "// spawn_wave() (revised):",
-      "function spawn_wave() {",
-      "    var count = 4 + wave;",
-      "    repeat (count) {",
-      "        var inst = instance_create_layer(x, y, \"Instances\", obj_enemy);",
+      "// spawn_enemies() in scr_spawn_enemies (revised - count only, unchanged contract):",
+      "function spawn_enemies() {",
+      "@@     for (var enemy_count = 0; enemy_count < 4 + obj_gamemanager.wave; enemy_count++) {",
+      "        var new_enemy = instance_create_layer(x, y, \"Instances\", obj_enemy);",
       "        // ...existing per-enemy positioning...",
       "    }",
-      "    enemies_remaining = count;",
       "}",
+      "",
+      "// scr_start_game's start_game() (revised, enemies_remaining line only):",
+      "@@ obj_gamemanager.enemies_remaining = 4 + obj_gamemanager.wave;",
+      "",
+      "// wave_cleared()'s else branch (revised, enemies_remaining line only - wave_cleared() already runs AFTER obj_gamemanager.wave += 1, so this reads the already-advanced wave):",
+      "@@ obj_gamemanager.enemies_remaining = 4 + obj_gamemanager.wave;",
     ],
     level2: [
-      "In spawn_wave(), right after creating each enemy instance, set its speed based on the wave: inst.enemy_speed = 1 + (wave - 1) * 0.5;.",
+      "In spawn_enemies(), right after creating each enemy instance, set its speed based on the wave: new_enemy.enemy_speed = 1 + (obj_gamemanager.wave - 1) * 0.5;.",
       "In obj_enemy's Step event, change \"y += 1;\" to \"y += enemy_speed;\" - the enemy now reads its own speed instead of a fixed literal.",
       "Restart mid-game and confirm both count and speed return correctly to wave 1's values.",
       "Play a full round and confirm wave 3 is noticeably busier and faster than wave 1, but still fair.",
     ],
     level3: stretchMenu("GameMaker's Room system and Draw GUI event (already used for your HUD) are a natural fit for a title/game-over screen."),
     trouble: [
-      "Every wave still spawns exactly 5: confirm the repeat loop actually uses (4 + wave) and not a leftover literal 5.",
-      "\"You Win!\" fires early or never: confirm enemies_remaining is reset using the SAME formula everywhere it's set.",
-      "Speed doesn't change between waves: confirm each new instance's enemy_speed is being set INSIDE spawn_wave(), and that obj_enemy's Step event actually reads enemy_speed instead of a leftover literal 1.",
+      "Every wave still spawns exactly 5: confirm spawn_enemies()'s for-loop bound actually uses (4 + obj_gamemanager.wave) and not a leftover literal 5.",
+      "\"You Win!\" fires early or never: confirm enemies_remaining is reset using the SAME formula everywhere it's set - start_game(), wave_cleared()'s else branch, and spawn_enemies()'s own loop bound must all agree.",
+      "Speed doesn't change between waves: confirm each new instance's enemy_speed is being set INSIDE spawn_enemies(), and that obj_enemy's Step event actually reads enemy_speed instead of a leftover literal 1.",
     ],
     resource: "Student Resource List > GameMaker section, or manual.gamemaker.io",
     altPath: {
       title: "GML Visual (no typing)",
       intro: "The same wave-dependent formulas work as drag-and-drop math blocks instead of typed code.",
       steps: [
-        "On spawn_wave()'s Repeat block, replace the fixed value 5 with an Addition block combining 4 and the wave Variable.",
-        "On each created instance, add a \"Set Instance Variable\" block for enemy_speed, fed by an Addition block combining 1 and (wave - 1) times 0.5.",
+        "In scr_spawn_enemies, on spawn_enemies()'s Repeat block (the Visual path's own equivalent of the Code path's for loop, established back in Lesson 5 - Visual deliberately uses the simpler Repeat block rather than exposing a full for-loop header), replace the fixed value 5 with an Addition block combining 4 and a \"Variable\" block (Target obj_gamemanager, Variable wave).",
+        "On each created instance, add a \"Set Instance Variable\" block for enemy_speed, fed by an Addition block combining 1 and (a Variable block for obj_gamemanager.wave, minus 1) times 0.5.",
       ],
     },
   },
@@ -365,13 +400,13 @@ const handoutData = [
     ],
     level1Code: [
       "Setup event group (revised):",
-      "Action: Repeat (4 + Wave) times -> Create object Enemy",
-      "Action: EnemiesRemaining = 4 + Wave",
+      "@@ Action: Repeat (4 + Wave) times -> Create object Enemy",
+      "@@ Action: EnemiesRemaining = 4 + Wave",
       "",
       "Advance-wave event (revised, from Lesson 11):",
       "Action: Wave = Wave + 1",
-      "Action: EnemiesRemaining = 4 + Wave",
-      "Action: Repeat (4 + Wave) times -> Create object Enemy",
+      "@@ Action: EnemiesRemaining = 4 + Wave",
+      "@@ Action: Repeat (4 + Wave) times -> Create object Enemy",
     ],
     level2: [
       "Add a new object variable, Speed, on the Enemy object (default value 30).",
@@ -402,11 +437,11 @@ const handoutData = [
     level1Code: [
       "function spawn_wave()",
       " enemies = {}",
-      " local count = 4 + wave",
-      " for i=1,count do",
+      "@@  local count = 4 + wave",
+      "@@  for i=1,count do",
       "  table.insert(enemies, {x=..., y=..., flash=nil})",
       " end",
-      " enemies_remaining = count",
+      "@@  enemies_remaining = count",
       "end",
     ],
     level2: [
@@ -438,15 +473,15 @@ const handoutData = [
     level1Code: [
       "Custom Event: SpawnWave (revised) ->",
       "  Actor – Destroy/Revive(Revive) + Teleport(enemy_1..enemy_5, starting positions)",
-      "  If(wave >= 2)",
-      "    Actor – Destroy/Revive(Revive) + Teleport(enemy_6, starting position)",
-      "  If(wave >= 3)",
-      "    Actor – Destroy/Revive(Revive) + Teleport(enemy_7, starting position)",
+      "@@   If(wave >= 2)",
+      "@@     Actor – Destroy/Revive(Revive) + Teleport(enemy_6, starting position)",
+      "@@   If(wave >= 3)",
+      "@@     Actor – Destroy/Revive(Revive) + Teleport(enemy_7, starting position)",
       "",
       "Custom Event: ResetGame (revised) ->",
       "  Variable – Modify Value(wave, Set, 1)",
-      "  Variable – Modify Value(enemies_remaining, Set, 5)",
-      "  Actor – Destroy/Revive(Destroy) for enemy_6, enemy_7",
+      "@@   Variable – Modify Value(enemies_remaining, Set, 4 + wave)",
+      "@@   Actor – Destroy/Revive(Destroy) for enemy_6, enemy_7",
       "  Call Custom Event(SpawnWave)",
     ],
     level2: [
@@ -475,8 +510,8 @@ const handoutData = [
     ],
     level1Code: [
       "Custom Event SpawnWave (revised) ->",
-      "  For Loop (0 to (4 + Wave) - 1) -> Spawn Actor from Class(BP_Enemy) -> Bind Event to OnEnemyDestroyed / OnEnemyEscaped",
-      "  EnemiesRemaining = 4 + Wave",
+      "@@   For Loop (0 to (4 + Wave) - 1) -> Spawn Actor from Class(BP_Enemy) -> Bind Event to OnEnemyDestroyed / OnEnemyEscaped",
+      "@@   EnemiesRemaining = 4 + Wave",
     ],
     level2: [
       "On each spawned BP_Enemy, right after Spawn Actor from Class, add Set EnemySpeed = 50.0 + (Wave - 1) * 15.0.",
@@ -519,11 +554,21 @@ function buildKey(data) {
     ...data.level1.map(s => bullet(s)),
   ];
   if (data.level1Code) children.push(code(data.level1Code));
+  children.push(...diagram(...ACTIVITY));
+  if (ENGINE_DIAGRAMS[data.file]) children.push(...diagram(ENGINE_DIAGRAMS[data.file].file, ENGINE_DIAGRAMS[data.file].w, ENGINE_DIAGRAMS[data.file].h, ENGINE_DIAGRAMS[data.file].caption + " (the Visual path)"));
   children.push(
     h2("Why This Structure"),
     ...data.why.map(s => bullet(s)),
     h2("Level 2 / Level 3 Talking Points"),
     ...data.talkingPoints.map(s => bullet(s)),
+  );
+  if (data.level2Code) {
+    children.push(p("Level 2 - complete code:", { bold: true }));
+    children.push(code(data.level2Code, "Highlighted lines are the Level 2 additions on top of the Level 1 code above."));
+  }
+  children.push(
+    p("Level 3 - no single combined code example:", { bold: true }),
+    p("This week's Level 3 is a \"choose ONE\" menu of five independent stretch features (destructible shields, a power-up, a bonus enemy, formation-marching movement, or a title/game-over screen) rather than the usual set of small, combinable stretch goals - so a single \"all goals combined\" code block doesn't fit Rule 14's usual model, and isn't provided here. Full worked solutions for all five options, across the active engines, are planned for the Lesson 15 wrap-up \"Complete Codebase\" send-home materials instead. Use the Talking Points above and the Handout's Level 3 menu to guide students toward whichever option they choose.", { italics: true, color: "555555" }),
     h2("Common Student Mistakes"),
     ...data.mistakes.map(s => bullet(s)),
   );
@@ -544,12 +589,24 @@ const keyData = [
     engine: "Scratch", file: "Scratch",
     teaches: "Replacing two hardcoded literals (a fixed spawn count, a fixed movement speed) with formulas keyed off the wave variable - the payoff lesson for simplifications flagged as deliberate back in Lesson 11.",
     level1: [
-      "\"repeat (4 + wave)\" and \"set enemies_left to (4 + wave)\" must use the identical expression - any mismatch between them is exactly the kind of bug this Key's troubleshooting section calls out.",
+      "\"repeat (4 + wave)\" and \"set enemies_remaining to (4 + wave)\" must use the identical expression - any mismatch between them is exactly the kind of bug this Key's troubleshooting section calls out.",
       "No new variables are needed for Level 1 - this is purely a formula change to numbers that were already there.",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
     ],
+    level2Code: [
+      "Enemy's \"when I receive [spawn enemies]\" script (Level 2 addition, on top of the Level 1 code above):",
+      "when I receive [spawn enemies]",
+      "repeat (4 + wave)",
+      "  create clone of myself",
+      "@@ set enemy_speed to (1 + (wave - 1) * 0.5)",
+      "",
+      "Enemy clone's own forever loop (revised movement line only; edge-check/escape logic unchanged):",
+      "forever",
+      "@@   change y by (enemy_speed * -1)",
+      "  // ...existing escape/edge-check logic unchanged...",
+    ],
     why: [
-      "Deriving both the spawn count and the enemies_left reset from the SAME formula (rather than one being \"4 + wave\" and the other a separately-updated literal) is the exact same discipline as Lesson 11's spawn_wave() reuse - one source of truth, referenced everywhere it's needed.",
+      "Deriving both the spawn count and the enemies_remaining reset from the SAME formula (rather than one being \"4 + wave\" and the other a separately-updated literal) is the exact same discipline as Lesson 11's \"broadcast [spawn enemies]\" reuse - one source of truth, referenced everywhere it's needed.",
       "Starting the formula at \"4 + wave\" (rather than, say, \"5 * wave\") keeps wave 1 unchanged and growth gentle - worth discussing as a game-balance decision, not just a math one.",
     ],
     talkingPoints: [
@@ -557,31 +614,46 @@ const keyData = [
       "For strong students: discuss what would happen with a much steeper formula (e.g. \"5 * wave\") - wave 3 would have 15 enemies, likely overwhelming for a 3-wave game. A good real discussion about tuning difficulty, not just implementing it.",
     ],
     mistakes: [
-      "Updating the spawn loop's count but forgetting to update enemies_left's reset value (or vice versa), causing the win-check to fire early or never.",
+      "Updating the spawn loop's count but forgetting to update enemies_remaining's reset value (or vice versa), causing the win-check to fire early or never.",
       "Using a different formula in two different places by accident (e.g. \"4 + wave\" in one, \"5 + wave\" in another).",
-      "For Level 2: forgetting to recalculate enemy_speed inside the spawn-wave script itself, so it only ever gets wave 1's value.",
+      "For Level 2: forgetting to recalculate enemy_speed inside the spawn-enemies script itself, so it only ever gets wave 1's value.",
     ],
   },
   {
     engine: "Godot Engine", file: "Godot",
-    teaches: "Same idea as every engine this week - replace hardcoded literals with wave-dependent formulas - expressed as GDScript expressions inside the spawn_wave() function this course has been building since Lesson 10.",
+    teaches: "Same idea as every engine this week - replace hardcoded literals with wave-dependent formulas - expressed as GDScript, split across Main's spawn_enemies() (introduced Lesson 10) and GameManager's own script, exactly where this course has always kept the enemy-creating code and the shared game state, respectively.",
     level1: [
-      "range(4 + wave) and enemies_remaining = 4 + wave must use the identical expression - any mismatch is exactly the kind of bug this Key's troubleshooting section calls out.",
-      "No new variables are needed for Level 1 - this is purely a formula change inside a function that already exists.",
+      "range(4 + $GameManager.wave) inside spawn_enemies() and enemies_remaining = 4 + wave inside GameManager's two reset spots must all three agree - any mismatch is exactly the kind of bug this Key's troubleshooting section calls out.",
+      "No new variables are needed for Level 1 - this is purely a formula change inside functions that already exist.",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
     ],
+    level2Code: [
+      "# Main scene's script - spawn_enemies() (Level 2 addition, on top of the Level 1 code above - speed set on each new instance):",
+      "func spawn_enemies():",
+      "    for enemy_count in range(4 + $GameManager.wave):",
+      "        var new_enemy := enemy_scene.instantiate()",
+      "        new_enemy.position = Vector2(150 + enemy_count * 200, 50)",
+      "@@         new_enemy.speed = 60.0 + ($GameManager.wave - 1) * 20.0",
+      "        add_child(new_enemy)",
+      "        new_enemy.destroyed.connect($GameManager.on_enemy_destroyed)",
+      "        new_enemy.escaped.connect($GameManager.on_enemy_escaped)",
+      "",
+      "# enemy.tscn's own _process(delta) movement is unchanged - it already reads its own speed variable from Lesson 7, so no code changes there.",
+    ],
     why: [
-      "Keeping both the loop bound and enemies_remaining's value inside the SAME function (spawn_wave()) rather than split across files makes the 'one source of truth' discipline easy to see and easy to verify at a glance.",
-      "For Level 2, setting enemy.speed on each freshly-instantiated enemy (rather than changing enemy.tscn's own default) keeps the scaling logic entirely inside spawn_wave() - the enemy scene itself stays exactly as simple as Lesson 7 left it.",
+      "Keeping the loop bound's wave-dependence inside spawn_enemies() (on Main, via $GameManager.wave) while enemies_remaining's reset stays on GameManager itself is exactly Rule 13's existing split - spawn_enemies() is about creating enemies, enemies_remaining is shared game state, and today's change does not blur that line even though both numbers now depend on the same wave.",
+      "For Level 2, setting enemy.speed on each freshly-instantiated enemy (rather than changing enemy.tscn's own default) keeps the scaling logic entirely inside spawn_enemies() - the enemy scene itself stays exactly as simple as Lesson 7 left it.",
     ],
     talkingPoints: [
-      "Ask students to trace through spawn_wave() for wave 3 by hand: range(4+3)=range(7), enemies_remaining=7 - a good comprehension check for reading a formula inside real code.",
+      "Ask students to trace through spawn_enemies() for wave 3 by hand: range(4+3)=range(7) - then separately confirm GameManager's enemies_remaining reset computes the same 7 - a good comprehension check for reading a formula split across two scripts.",
       "For students comparing engines: point out that Unreal's identical (4 + Wave) formula, expressed as Blueprint math nodes instead of GDScript, is conceptually the exact same idea - a good cross-engine parallel.",
     ],
     mistakes: [
-      "Updating the loop's range() but forgetting to update enemies_remaining (or vice versa).",
+      "Updating spawn_enemies()'s range() but forgetting to update one (or both) of GameManager's enemies_remaining reset spots - or vice versa.",
+      "Forgetting the $GameManager prefix on wave inside spawn_enemies() (it lives on Main, not GameManager) while correctly leaving it off inside GameManager's own start_game()/on_enemy_destroyed() - easy to flip by habit.",
+      "In start_game(), leaving wave = 1 AFTER enemies_remaining's reset instead of before it, so a restart computes enemies_remaining from the previous game's leftover wave number instead of a fresh wave 1.",
       "Setting enemy.speed BEFORE add_child() instead of after - harmless in Godot 4 either way, but worth confirming the assignment target is actually the enemy just created, not a stale reference.",
-      "Leaving enemy.tscn's default speed := 60.0 as the ONLY place speed is set, forgetting the new per-instance override in spawn_wave() entirely.",
+      "Leaving enemy.tscn's default speed := 60.0 as the ONLY place speed is set, forgetting the new per-instance override in spawn_enemies() entirely.",
     ],
   },
   {
@@ -591,6 +663,18 @@ const keyData = [
       "int count = 4 + GameManager.wave computes the count once, then reuses it for both the loop and enemiesRemaining - a single source of truth by construction, not by discipline alone.",
       "No new fields are needed for Level 1 - this is purely a formula change inside a method that already exists.",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
+    ],
+    level2Code: [
+      "// EnemySpawner.cs - SpawnEnemies() (Level 2 addition, on top of the Level 1 code above - speed set on each new instance):",
+      "public void SpawnEnemies() {",
+      "    int count = 4 + GameManager.wave;",
+      "    for (int enemyIndex = 0; enemyIndex < count; enemyIndex++) {",
+      "        GameObject newEnemy = Instantiate(enemyPrefab);",
+      "        // ...existing per-enemy positioning...",
+      "@@         newEnemy.GetComponent<Enemy>().speed = 1.5f + (GameManager.wave - 1) * 0.5f;",
+      "    }",
+      "    GameManager.enemiesRemaining = count;",
+      "}",
     ],
     why: [
       "Storing count in a local variable (rather than repeating the (4 + GameManager.wave) expression twice) is good practice worth naming explicitly - it guarantees the loop and the reset value can never disagree, since they read the same computed value.",
@@ -608,23 +692,37 @@ const keyData = [
   },
   {
     engine: "GameMaker", file: "GameMaker",
-    teaches: "Same idea as every engine this week - replace hardcoded literals with wave-dependent formulas - expressed as GML inside scr_start_game's spawn_wave() function, introduced in Lesson 11.",
+    teaches: "Same idea as every engine this week - replace hardcoded literals with wave-dependent formulas - expressed as GML, split across spawn_enemies() (its own Script resource since Lesson 11) and the two places obj_gamemanager.enemies_remaining already gets reset.",
     level1: [
-      "var count = 4 + wave; computes the count once, then reuses it for both the repeat loop and enemies_remaining - a single source of truth by construction.",
+      "for (var enemy_count = 0; enemy_count < 4 + obj_gamemanager.wave; enemy_count++) inside spawn_enemies() and enemies_remaining = 4 + wave inside both start_game() and wave_cleared()'s else branch must all three agree - any mismatch is exactly the kind of bug this Key's troubleshooting section calls out.",
       "No new instance variables are needed for count scaling - only Level 2's speed scaling introduces one (enemy_speed on obj_enemy).",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
     ],
+    level2Code: [
+      "// spawn_enemies() in scr_spawn_enemies (Level 2 addition, on top of the Level 1 code above - speed set on each new instance):",
+      "function spawn_enemies() {",
+      "    for (var enemy_count = 0; enemy_count < 4 + obj_gamemanager.wave; enemy_count++) {",
+      "        var new_enemy = instance_create_layer(x, y, \"Instances\", obj_enemy);",
+      "        // ...existing per-enemy positioning...",
+      "@@         new_enemy.enemy_speed = 1 + (obj_gamemanager.wave - 1) * 0.5;",
+      "    }",
+      "}",
+      "",
+      "// obj_enemy's Step event (revised movement line only):",
+      "@@ y += enemy_speed;",
+    ],
     why: [
-      "Storing count in a local var (rather than repeating the formula) guarantees the repeat loop and the reset value can never disagree - the same discipline as every other engine this week, in GML's own idiom.",
-      "Setting enemy_speed on each freshly-created instance (inst.enemy_speed = ...) rather than changing obj_enemy's Create-event default keeps the scaling logic entirely inside spawn_wave() - obj_enemy's Step event stays exactly as simple as Lesson 7 left it, just reading a variable instead of a literal.",
+      "Keeping spawn_enemies()'s loop count and obj_gamemanager's enemies_remaining reset as separate concerns - exactly as Lesson 11 originally split them - means today's change does not blur that line even though both numbers now depend on the same wave: spawn_enemies() still only creates instances, obj_gamemanager still owns all shared state, per Rule 13.",
+      "Setting enemy_speed on each freshly-created instance (new_enemy.enemy_speed = ...) rather than changing obj_enemy's Create-event default keeps the scaling logic entirely inside spawn_enemies() - obj_enemy's Step event stays exactly as simple as Lesson 7 left it, just reading a variable instead of a literal.",
     ],
     talkingPoints: [
-      "Ask students to trace spawn_wave() for wave 3 by hand: count = 4 + 3 = 7 - a good comprehension check.",
+      "Ask students to trace spawn_enemies() for wave 3 by hand: 4 + 3 = 7 - then separately confirm obj_gamemanager.enemies_remaining's reset computes the same 7 - a good comprehension check for a formula split across two places.",
       "For students comparing engines: point out that TIC-80's identical (4 + wave) formula, expressed as plain Lua instead of GML, is conceptually the exact same idea - a good cross-engine parallel, and both engines this week needed to introduce a NEW per-instance/per-entry speed value where none existed before.",
     ],
     mistakes: [
-      "Updating the repeat loop's count but forgetting to update enemies_remaining (or vice versa) - avoided entirely if count is stored in a local var and reused, which is why that's the recommended pattern.",
-      "Setting enemy_speed on the wrong instance (e.g. self instead of inst, or vice versa) inside spawn_wave().",
+      "Updating spawn_enemies()'s repeat count but forgetting to update one (or both) of obj_gamemanager.enemies_remaining's two reset spots - or vice versa.",
+      "Forgetting the obj_gamemanager. prefix on wave inside spawn_enemies() (it is a free-standing global function, not owned by obj_gamemanager) while correctly leaving it off inside code that already runs in obj_gamemanager's own context.",
+      "Setting enemy_speed on the wrong instance (e.g. self instead of new_enemy, or vice versa) inside spawn_enemies().",
       "Forgetting to change obj_enemy's Step event from \"y += 1;\" to \"y += enemy_speed;\" - the variable exists but is never actually read.",
     ],
   },
@@ -635,6 +733,21 @@ const keyData = [
       "(4 + Wave) as a repeat count and as EnemiesRemaining's reset value must be identical in BOTH the Setup event group and the advance-wave event - two places, one formula, each independently editable, so both need checking.",
       "No new variables are needed for Level 1 - this is purely an expression change inside events that already exist.",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
+    ],
+    level2Code: [
+      "Setup event group (Level 2 addition, on top of the Level 1 code above):",
+      "Action: Repeat (4 + Wave) times -> Create object Enemy",
+      "Action: EnemiesRemaining = 4 + Wave",
+      "@@ Action: Change Speed of Enemy to (30 + (Wave - 1) * 10)",
+      "",
+      "Advance-wave event (Level 2 addition, same change):",
+      "Action: Wave = Wave + 1",
+      "Action: EnemiesRemaining = 4 + Wave",
+      "Action: Repeat (4 + Wave) times -> Create object Enemy",
+      "@@ Action: Change Speed of Enemy to (30 + (Wave - 1) * 10)",
+      "",
+      "Enemy's existing downward-movement action (revised to read the variable):",
+      "@@ Action: Change Enemy's Y position by Enemy.Variable(Speed) (replaces the old fixed number)",
     ],
     why: [
       "GDevelop's expression fields accept the SAME formula ((4 + Wave)) typed directly wherever a number is expected - no separate 'store it in a variable first' step is required the way GameMaker's or Unity's code needed, though it's still good practice to double check both events agree.",
@@ -658,6 +771,19 @@ const keyData = [
       "No new fields are needed for Level 1 count scaling - only Level 2's speed scaling adds a new field (speed) to each enemy's table entry.",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
     ],
+    level2Code: [
+      "function spawn_wave() -- Level 2 addition, on top of the Level 1 code above",
+      " enemies = {}",
+      " local count = 4 + wave",
+      " for i=1,count do",
+      "@@  table.insert(enemies, {x=..., y=..., flash=nil, speed=1 + (wave - 1) * 0.5})",
+      " end",
+      " enemies_remaining = count",
+      "end",
+      "",
+      "-- movement code (revised to read e.speed instead of a leftover literal):",
+      "@@ e.y = e.y + e.speed",
+    ],
     why: [
       "Storing count in a local variable (rather than repeating the formula) guarantees the spawn loop and enemies_remaining can never disagree - the same discipline as every other engine this week, in plain Lua.",
       "Adding a speed field to each enemy's own table entry (rather than a single global speed) keeps each enemy's full state - position, alive-ness, flash status from Lesson 13, and now speed - together in one place, the same discipline established since Lesson 4.",
@@ -679,6 +805,11 @@ const keyData = [
       "enemy_6 and enemy_7 are added at design time, in the Map editor, as two more copies alongside the original enemy_1..enemy_5, spaced with the same full-enemy-width gap as the rest of the row - a direct continuation of Lesson 5's design-time-placement precedent.",
       "SpawnWave's nested If(wave >= 2) / If(wave >= 3) branches are what actually implements the scaling - each wave activates one more already-existing copy than the last, using only the confirmed Revive/Teleport mechanism from Lesson 11.",
       "ResetGame Destroying enemy_6/7 by default (before SpawnWave runs) is what keeps wave 1 looking exactly like Lesson 13's game - only 5 active copies until later waves need more.",
+    ],
+    level2Code: [
+      "Level 2 is verification only for this engine - this engine's confirmed action set has no verified way to change Automatic Movement speed at runtime (see the Handout's Level 2 note), so there is no Level 2 code to add on top of Level 1.",
+      "Checks: play a full 3-wave round and confirm enemy_6 joins at wave 2 and enemy_7 joins at wave 3, with no copy left stuck mid-Destroy or appearing a wave early/late;",
+      "confirm restarting mid-game correctly Destroys enemy_6/7 again before SpawnWave re-revives only the wave-appropriate copies.",
     ],
     why: [
       "Rather than fabricate an unconfirmed 'set movement speed at runtime' action, this lesson leans entirely on mechanisms already verified in this course (Spawn/Destroy/Revive, design-time Actor placement) - the same honest-uncertainty approach used for this engine's restart flow in Lesson 10 and hit-flash timing in Lesson 13.",
@@ -702,6 +833,15 @@ const keyData = [
       "No new variables are needed for Level 1 - this is purely a formula change inside a Custom Event that already exists.",
       "Wave 1 still spawns exactly 5 (4 + 1 = 5), so nothing about the game's opening feel changes - only later waves escalate.",
     ],
+    level2Code: [
+      "Custom Event SpawnWave (Level 2 addition, on top of the Level 1 code above - speed set on each spawned instance):",
+      "  For Loop (0 to (4 + Wave) - 1) -> Spawn Actor from Class(BP_Enemy) -> Bind Event to OnEnemyDestroyed / OnEnemyEscaped",
+      "@@   Set EnemySpeed (target = the just-spawned BP_Enemy) = 50.0 + (Wave - 1) * 15.0",
+      "  EnemiesRemaining = 4 + Wave",
+      "",
+      "C++ track (SpawnWave(), same addition):",
+      "@@ newEnemy->EnemySpeed = 50.f + (Wave - 1) * 15.f;",
+    ],
     why: [
       "Computing (4 + Wave) once via a shared math node chain (rather than two separate calculations) keeps the For Loop and EnemiesRemaining tied to the exact same value - the same discipline as every other engine this week, expressed as Blueprint wiring instead of a stored variable.",
       "Setting EnemySpeed on each spawned BP_Enemy right after Spawn Actor from Class (rather than changing BP_Enemy's own default) keeps the scaling logic entirely inside SpawnWave - BP_Enemy's Event Tick movement stays exactly as simple as Lesson 7 left it.",
@@ -717,6 +857,11 @@ const keyData = [
     ],
   },
 ];
+
+keyData.forEach(k => {
+  const h = handoutData.find(x => x.file === k.file);
+  if (!k.level1Code && h && h.level1Code) k.level1Code = h.level1Code;
+});
 
 keyData.forEach(d => jobs.push([buildKey(d), `Lesson_14_Key_${d.file}.docx`]));
 

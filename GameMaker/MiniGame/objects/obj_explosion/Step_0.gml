@@ -1,2 +1,2 @@
-image_xscale += 0.08;
-image_yscale += 0.08;
+image_xscale += starting_xscale * (delta_time / 1000000) * 2;
+image_yscale += starting_yscale * (delta_time / 1000000) * 2;

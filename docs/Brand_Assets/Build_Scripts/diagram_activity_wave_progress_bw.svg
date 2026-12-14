@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" width="1000" height="900">
+<rect width="1000" height="900" fill="#ffffff"/>
+<text x="500.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#222222">Activity - An Enemy Leaves the Screen - Is the Wave Over? Is the Game?</text>
+<text x="500.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">GameManager.RegisterKill() / RegisterEscape() / WaveCleared()</text>
+<circle cx="500" cy="94" r="12" fill="#3a3a3a"/>
+<path d="M500,106 L500,130" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(500,132) rotate(90)"/>
+<rect x="170" y="134" width="660" height="70" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="500.0" y="156" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">AN ENEMY IS GONE - one of three ways</text>
+<text x="500.0" y="174" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">shot by a Bullet, reached the bottom (escaped), or hit a Shield</text>
+<path d="M500,204 L500,230" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(500,232) rotate(90)"/>
+<rect x="230" y="234" width="540" height="56" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="500.0" y="256" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">enemiesRemaining--</text>
+<text x="500.0" y="274" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">RegisterKill also adds points; RegisterEscape also costs a life</text>
+<path d="M500,290 L500,316" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(500,318) rotate(90)"/>
+<polygon points="500,320 660.0,366.0 500,412 340.0,366.0" fill="#d9d9d9" stroke="#555555" stroke-width="2.5"/>
+<text x="500" y="364.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#222222">enemiesRemaining</text>
+<text x="500" y="381.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#222222">&lt;= 0 ?</text>
+<rect x="690" y="336" width="260" height="56" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="820.0" y="358" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">WAVE CONTINUES</text>
+<path d="M660,364 L680,364" fill="none" stroke="#3a3a3a" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(688,364) rotate(0)"/>
+<text x="710" y="326" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">No</text>
+<path d="M500,412 L500,440" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(500,442) rotate(90)"/>
+<text x="515" y="432" text-anchor="start" font-family="Arial" font-size="12" fill="#555555" font-style="italic">Yes - wave cleared</text>
+<polygon points="500,444 660.0,490.0 500,536 340.0,490.0" fill="#d9d9d9" stroke="#555555" stroke-width="2.5"/>
+<text x="500" y="488.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#222222">wave ==</text>
+<text x="500" y="505.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#222222">totalWaves ?</text>
+<rect x="710" y="440" width="250" height="100" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="835.0" y="462" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">NEXT WAVE</text>
+<text x="835.0" y="480" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">wave++</text>
+<text x="835.0" y="498" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">SpawnEnemies() -</text>
+<text x="835.0" y="516" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">see Wave Spawn</text>
+<text x="835.0" y="534" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">diagram</text>
+<path d="M660,490 L702,490" fill="none" stroke="#3a3a3a" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(710,490) rotate(0)"/>
+<text x="685" y="428" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">No</text>
+<path d="M500,536 L500,564" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(500,566) rotate(90)"/>
+<text x="515" y="556" text-anchor="start" font-family="Arial" font-size="12" fill="#555555" font-style="italic">Yes - that was the last wave</text>
+<rect x="220" y="568" width="560" height="84" rx="10" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="500.0" y="590" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#f4f0e6">WIN</text>
+<text x="500.0" y="608" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">hasWon = true, gameActive = false</text>
+<text x="500.0" y="626" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#eeeeee">"You Win! Press R to Restart" fades in over 0.5s</text>
+<path d="M500,652 L500,680" stroke="#3a3a3a" stroke-width="4" fill="none"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(500,682) rotate(90)"/>
+<circle cx="500" cy="696" r="14" fill="#ffffff" stroke="#3a3a3a" stroke-width="3"/><circle cx="500" cy="696" r="7" fill="#3a3a3a"/>
+<path d="M940,490 L940,696 L534,696" fill="none" stroke="#3a3a3a" stroke-width="4"/><path d="M0,0 L-10,-4 L-10,4 Z" fill="#3a3a3a" transform="translate(524,696) rotate(180)"/>
+<text x="735" y="686" text-anchor="middle" font-family="Arial" font-size="12" fill="#555555" font-style="italic">play continues - the next wave's enemies are already on screen</text>
+<text x="500.0" y="820" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">Losing all 3 lives (tracked separately from enemiesRemaining) takes the same OnGUI fade-in path to</text>
+<text x="500.0" y="840" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">"Game Over" instead of "You Win" - see GameManager.OnGUI(). GDD: Core Gameplay. Test Plan: Section 3.</text>
+<text x="500.0" y="886" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555555" font-style="italic">VIDEO GAME CREATION</text></svg>

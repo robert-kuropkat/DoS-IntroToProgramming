@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+<rect width="1200" height="420" fill="#ffffff"/>
+<text x="600.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#1c4a86">State (GameMaker) - Formation Movement (obj_formation_controller)</text>
+<text x="600.0" y="62" text-anchor="middle" font-family="Arial" font-size="13" fill="#888888" font-style="italic">Only active on even-numbered waves (scr_formation_mode_active())</text>
+<rect x="60" y="150" width="260" height="100" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="190.0" y="194.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Marching Right</text>
+<text x="190.0" y="210.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">direction = +1</text>
+<rect x="470" y="150" width="260" height="100" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="600.0" y="194.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Step Down</text>
+<text x="600.0" y="210.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">y += step_down,</text>
+<text x="600.0" y="224.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">move_speed = min(move_speed *</text>
+<text x="600.0" y="238.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">  speed_ramp_per_edge, max_move_speed)</text>
+<rect x="880" y="150" width="260" height="100" rx="16" fill="#16305c" stroke="#0f2c52" stroke-width="2.5"/>
+<text x="1010.0" y="194.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#f4f0e6">Marching Left</text>
+<text x="1010.0" y="210.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#cfe0f4">direction = -1</text>
+<path d="M320.0,200.0 Q395.0,200.0 470.0,200.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(470.0,200.0) rotate(0.0)"/>
+<rect x="330.15" y="173.0" width="129.7" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="395.0" y="185.0" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">next_x &gt; x_boundary</text>
+<path d="M730.0,200.0 Q805.0,200.0 880.0,200.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(880.0,200.0) rotate(0.0)"/>
+<rect x="743.3" y="173.0" width="123.39999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="805.0" y="185.0" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">direction reversed</text>
+<path d="M889.1666666666666,250.0 Q865.0,260.0 730.0,229.43396226415095" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(730.0,229.43396226415095) rotate(-167.24246783912335)"/>
+<rect x="769.2916666666666" y="258.85849056603774" width="136.0" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="837.2916666666666" y="270.85849056603774" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">next_x &lt; -x_boundary</text>
+<path d="M470.0,170.56603773584905 Q335.0,140.0 310.83333333333337,150.0" fill="none" stroke="#16305c" stroke-width="2.5"/>
+<path d="M0,0 L-11,-5 L-11,5 Z" fill="#16305c" transform="translate(310.83333333333337,150.0) rotate(157.52056560289685)"/>
+<rect x="301.0083333333334" y="123.14150943396226" width="123.39999999999999" height="15" fill="#ffffff" opacity="0.88"/>
+<text x="362.70833333333337" y="135.14150943396226" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#333333">direction reversed</text>
+<text x="600.0" y="340" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">The bonus enemy (is_bonus) runs a completely separate copy of this same state machine, with its own bonus_direction - see the Complete Codebase.</text>
+<text x="600.0" y="360" text-anchor="middle" font-family="Arial" font-size="13.5" fill="#555555" font-style="italic">GDD: World &amp; Characters ("Kestrel Watch" formation enemies). Test Plan: Section 7.</text>
+<text x="600.0" y="406" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#a97e1f" font-style="italic">VIDEO GAME CREATION</text></svg>
