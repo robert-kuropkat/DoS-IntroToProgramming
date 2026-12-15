@@ -408,3 +408,6 @@
 {"turn_id": 408, "timestamp": "2026-12-14", "preview": "I believe we searched for and found the local cache for this conversation. can you remind me what th", "tool_call_count": 0, "human_chars": 122, "assistant_chars": 150, "source": "live_append"}
 {"turn_id": 409, "timestamp": "2026-12-14", "preview": "I misspoke. There was a file/folder that contained the entire conversation from the very first quest", "tool_call_count": 0, "human_chars": 104, "assistant_chars": 217, "source": "live_append"}
 {"turn_id": 410, "timestamp": "2026-12-14", "preview": "I need to do some restructuring for several reasons: Cowork is deprecated; moving non-development pr", "tool_call_count": 6, "human_chars": 560, "assistant_chars": 1449, "source": "live_append"}
+{"record_type": "turn", "turn_id": 411, "timestamp_start": "2026-12-14", "tags": ["migration", "clairvoyance", "deferred-decision"], "tool_call_count": 0, "source": "live_append"}
+{"record_type": "turn", "turn_id": 412, "timestamp_start": "2026-12-14", "tags": ["migration", "conversation-archive", "migration-mechanics"], "tool_call_count": 0, "source": "live_append"}
+{"record_type": "turn", "turn_id": 413, "timestamp_start": "2026-12-14", "tags": ["migration", "verification", "project-config", "clarification"], "tool_call_count": 3, "source": "live_append"}

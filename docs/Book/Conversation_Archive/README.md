@@ -28,8 +28,9 @@ thinking blocks, and queue/mode/cost bookkeeping entries.
   present day. Turns 1-391 came from the raw log export described below.
   From turn 392 onward, turns are appended live (see Live-Append Policy
   below) rather than re-extracted from a fresh export each time. Live-appended
-  content now runs through turn 410 (2026-12-14), with two gaps flagged via
-  `compaction_suspected` markers:
+  content now runs through turn 413 (2026-12-14, the final pre-cutover sync
+  before migrating this project to a new machine — see turns 410-413), with
+  two gaps flagged via `compaction_suspected` markers:
   - Near turn 398: a compaction Robert noticed between the archive-policy
     turn (397) and the Lesson 12 fix work that followed it.
   - Near turn 399: an **unknown-sized gap** between turn 399 (2026-10-24) and
